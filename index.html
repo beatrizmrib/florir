@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Florir 🌸</title>
+  <meta name="description"
+    content="Florir — Um espaço de acolhimento para mulheres em tratamento de câncer. Cuide da sua mente, respire fundo e floresça.">
+  <meta name="theme-color" content="#f4a8ba">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ====== TOP NAV ====== -->
+  <nav class="top-nav" id="topNav">
+    <button class="btn-back" id="btnBack" onclick="navigateTo('home')" aria-label="Voltar">←</button>
+    <span class="nav-title" id="navTitle">🌸 Florir</span>
+    <div class="nav-streak" onclick="navigateTo('jardim')">
+      <img src="images/regador.png" alt="Regador" style="width:20px; height:20px; object-fit:contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+      <span style="display:none;">🚿</span>
+      <span class="streak-count-display">0</span>
+    </div>
+  </nav>
+
+  <!-- ====== BOTTOM NAV ====== -->
+  <nav class="bottom-nav">
+    <button class="btn-home" onclick="navigateTo('home')" aria-label="Início">🏠</button>
+  </nav>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section id="page-home" class="page active">
+      <div class="cover-banner cover-home">
+        <h2>Florir</h2>
+      </div>
+      
+      <!-- STREAK BANNER -->
+      <div class="streak-banner" onclick="navigateTo('jardim')">
+        <div class="streak-info">
+          <div class="streak-icon-wrapper" title="Regador">
+            <img src="images/regador.png" alt="Regador" style="width:100%; height:100%; object-fit:contain; border-radius:50%;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span style="display:none; font-size:28px;">🚿</span>
+          </div>
+          <div class="streak-text">
+            <strong><span class="streak-count-display">0</span> dias regando!</strong>
+            <span>Seu jardim está crescendo. Ver agora 🌿</span>
+          </div>
+        </div>
+        <div class="streak-arrow">→</div>
+      </div>
+      <div class="content-area">
+        <div class="welcome-box">
+          <h2>🌷 Bem-vinda ao Florir</h2>
+          <p>Você está em um lugar feito com carinho, pensado para acolher, compreender e ajudar.</p>
+          <p>O <strong>Florir</strong> nasceu para apoiar mulheres que estão enfrentando uma jornada que mexe com o
+            corpo, a mente e o coração.</p>
+          <p>Aqui, você vai encontrar um espaço seguro para <strong>cuidar da sua mente</strong>, compreender seus
+            sentimentos e acompanhar sua <strong>ansiedade de forma leve e acolhedora.</strong></p>
+          <p>O aplicativo te ajuda a <strong>quantificar o nível de ansiedade</strong>, mas vai além: oferece
+            <strong>ferramentas simples e eficazes</strong>, como exercícios de respiração, meditação guiada, reflexões
+            diárias e mensagens de apoio, para aliviar o que aperta o peito e fortalecer o que há de mais bonito em
+            você: <strong>a sua essência.</strong></p>
+          <p>No Florir, cada dia é um passo de autocuidado, um gesto de amor por você mesma.</p>
+          <p>É um lembrete de que <strong>a beleza não se perde, ela se transforma.</strong></p>
+          <p>Porque mesmo em tempos de incerteza, <strong>você continua florescendo.</strong> 🌸</p>
+        </div>
+
+        <!-- MISSÕES DO DIA -->
+        <div class="missions-container">
+          <h3 class="section-title">✨ Missões de Hoje</h3>
+          <div class="missions-list" id="missionsList">
+            <div class="mission-item" id="task-breathing" style="display:none;">
+              <div class="mission-check"></div>
+              <div class="mission-content">
+                <strong>Pausa para Respirar</strong>
+                <span>Respire por 10 segundos</span>
+              </div>
+              <span class="mission-badge">10s</span>
+            </div>
+            <div class="mission-item" id="task-lafora" style="display:none;">
+              <div class="mission-check"></div>
+              <div class="mission-content">
+                <strong>Observar o Mundo</strong>
+                <span>Olhe o clima na página "Lá Fora"</span>
+              </div>
+              <span class="mission-badge">3s</span>
+            </div>
+            <div class="mission-item" id="task-sementes" style="display:none;">
+              <div class="mission-check"></div>
+              <div class="mission-content">
+                <strong>Cultivar Coragem</strong>
+                <span>Leia um depoimento de coragem</span>
+              </div>
+              <span class="mission-badge">5s</span>
+            </div>
+            <div class="mission-item" id="task-jogo" style="display:none;">
+              <div class="mission-check"></div>
+              <div class="mission-content">
+                <strong>Dose de Leveza</strong>
+                <span>Termine uma partida de qualquer jogo</span>
+              </div>
+              <span class="mission-badge">🕹️</span>
+            </div>
+            <div class="mission-item" id="task-video" style="display:none;">
+              <div class="mission-check"></div>
+              <div class="mission-content">
+                <strong>Nutrir a Mente</strong>
+                <span>Assista a um vídeo de inspiração</span>
+              </div>
+              <span class="mission-badge">▶</span>
+            </div>
+            <div class="mission-item" id="task-form" style="display:none;">
+              <div class="mission-check"></div>
+              <div class="mission-content">
+                <strong>Relato Semanal</strong>
+                <span>Responda ao formulário de acompanhamento</span>
+              </div>
+              <span class="mission-badge">📅</span>
+            </div>
+          </div>
+        </div>
+        <div class="section-label">📲 COMECE POR AQUI 🌻</div>
+        <div class="cards-grid">
+          <div class="card-link card-formulario" onclick="navigateTo('formulario')">
+            <span>Formulário</span>
+          </div>
+          <div class="card-link card-lafora" onclick="navigateTo('lafora')">
+            <span>Lá Fora</span>
+          </div>
+          <div class="card-link card-sementes" onclick="navigateTo('sementes')">
+            <span>Sementes de Coragem</span>
+          </div>
+          <div class="card-link card-respira" onclick="navigateTo('respira')">
+            <span>Respira Comigo</span>
+          </div>
+          <div class="card-link card-espaco" onclick="navigateTo('espaco')">
+            <span>Espaço Lúdico</span>
+          </div>
+          <div class="card-link card-palavras" onclick="navigateTo('palavras')">
+            <span>Palavras que Inspiram</span>
+          </div>
+          <div class="card-link card-som" onclick="navigateTo('som')">
+            <span>Som de Acolhimento</span>
+          </div>
+          <div class="card-link card-musicas" onclick="navigateTo('musicas')">
+            <span>Músicas que Acalmam</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ FORMULÁRIO ============ -->
+    <section id="page-formulario" class="page">
+      <div class="cover-banner cover-formulario">
+        <h2>Formulário</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🌺</div>
+          <h2>Como você tem se sentido nos últimos 7 dias?</h2>
+          <p>🌸 Antes de florescer, é importante entender como o seu jardim interno está.</p>
+          <p>Este pequeno questionário ajuda você (e o Florir) a compreender o quanto a ansiedade tem impactado seu dia
+            a dia.</p>
+          <p>Não existem respostas certas ou erradas, apenas sentimentos reais.</p>
+          <p>Reserve um minutinho, respire fundo e responda com sinceridade. 💗</p>
+        </div>
+        <div class="tally-container">
+          <iframe
+            data-tally-src="https://tally.so/embed/mDg60q?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+            loading="lazy" width="100%" height="600" title="Formulário GAD-7">
+          </iframe>
+        </div>
+      </div>
+    </section>
+    <!-- ============ LÁ FORA ============ -->
+    <section id="page-lafora" class="page">
+      <div class="cover-banner cover-lafora">
+        <h2>Lá Fora</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🖼️</div>
+          <h2>🖼️ Lá Fora</h2>
+          <p>Mesmo sem janelas, o mundo lá fora continua mudando!</p>
+          <p>O sol nasce, o céu clareia, as nuvens dançam, e a noite chega com sua calma.</p>
+          <p>Essa janela é um lembrete de que o tempo segue seu curso com suavidade, e que cada novo amanhecer traz uma
+            nova chance de recomeçar.</p>
+          <p>Lembrete simples: o mundo segue vivo, bonito, esperando você.</p>
+          <p>Há sempre um novo amanhecer a caminho. 🌤️🌙</p>
+        </div>
+        <div class="sky-animation" id="skyAnimation">
+          <div class="stars" id="stars"></div>
+          <div class="cloud cloud-1">☁️</div>
+          <div class="cloud cloud-2">☁️</div>
+          <div class="cloud cloud-3">☁️</div>
+          <div class="celestial-body" id="celestialBody"></div>
+          <div class="city-skyline">Barbacena</div>
+        </div>
+        <div class="weather-widget" id="weatherWidget">
+          <div class="weather-loading">Carregando clima... 🌤️</div>
+        </div>
+        <div class="nature-gallery">
+          <img src="images/nature_sunrise.png" class="nature-img" alt="Nascer do Sol"
+            onerror="this.src=''; this.style.background='#f0e68c';">
+          <img src="images/nature_forest.png" class="nature-img" alt="Natureza"
+            onerror="this.src=''; this.style.background='#8fbc8f';">
+          <img src="images/nature_sunset.png" class="nature-img" alt="Pôr do Sol"
+            onerror="this.src=''; this.style.background='#ffb6c1';">
+          <img src="images/nature_stars.png" class="nature-img" alt="Noite Estrelada"
+            onerror="this.src=''; this.style.background='#b0c4de';">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEU JARDIM ============ -->
+    <section id="page-jardim" class="page">
+      <div class="cover-banner cover-jardim">
+        <h2>Meu Jardim</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🪴</div>
+          <h2>Jardim da Constância</h2>
+          <p>Cada dia que você entra no aplicativo, uma gota de água é derramada no seu jardim, alimentando a sua <strong>Ofensiva</strong>!</p>
+          <p>Veja como ele está crescendo lindo e forte, acompanhando a sua jornada. A cada 5 dias seguidos, uma nova flor desabrocha! 🌸</p>
+        </div>
+        
+        <div class="garden-sky">
+          <div class="garden-sun">☀️</div>
+          <div class="garden-day-counter">Dia <span class="streak-count-display">0</span></div>
+        </div>
+        <div class="garden-ground" id="gardenContainer">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="frequency-map-section">
+          <h3 class="text-center" style="margin: 30px 0 15px; font-family: 'Raleway', sans-serif; color: var(--dark);">📊 Meu Histórico de Regas</h3>
+          <p class="text-center" style="font-size: 13px; color: var(--warm-gray); margin-bottom: 15px;">Acompanhe sua constância. Quanto mais verde o dia, mais missões você completou!</p>
+          <div class="frequency-map" id="frequencyMap">
+             <!-- Rendered by JS -->
+          </div>
+          <div class="map-legend">
+            <span>Menos</span>
+            <div class="legend-box level-0" title="Nenhuma"></div>
+            <div class="legend-box level-1" title="1 missão"></div>
+            <div class="legend-box level-2" title="2 missões"></div>
+            <div class="legend-box level-3" title="3+ missões"></div>
+            <span>Mais</span>
+          </div>
+        </div>
+        
+        <div class="text-center mt-20">
+          <p style="color:var(--warm-gray); font-size:14px;">Continue entrando todos os dias para não perder sua ofensiva e ver novas flores nascerem!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEMENTE DO DIA ============ -->
+    <section id="page-sementes" class="page">
+      <div class="cover-banner cover-sementes">
+        <h2>Semente do Dia</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🌱</div>
+          <h2>Uma dose diária de coragem</h2>
+          <p>Cada dia traz uma nova história de força. Este espaço é dedicado a compartilhar depoimentos reais de mulheres que enfrentaram o câncer com bravura.</p>
+          <p><em>A semente é trocada automaticamente a cada 24 horas para que você sempre tenha uma nova inspiração.</em></p>
+        </div>
+        
+        <div id="sementeDoDiaContainer">
+          <!-- Renderizado pelo JS -->
+        </div>
+      </div>
+    </section>
+    <!-- ============ RESPIRA COMIGO ============ -->
+    <section id="page-respira" class="page">
+      <div class="cover-banner cover-respira">
+        <h2>Respira Comigo</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🪷</div>
+          <h2>Respiração Guiada</h2>
+          <p>Aqui, cada som e cada pausa foram pensados para te ajudar a desacelerar, sentir o presente e reencontrar a
+            serenidade.</p>
+          <p>Permita-se fechar os olhos, inspirar fundo e deixar que o ar leve embora o medo — mesmo que por alguns
+            instantes.</p>
+          <p>Meditar não é esvaziar a mente, é acolher o que existe dentro de você com gentileza.</p>
+          <p>Este é o seu espaço para respirar, recomeçar e se reconectar com o agora. 🌿</p>
+        </div>
+        <div class="breathing-section">
+          <div class="breathing-circle-container">
+            <div class="breathing-circle" id="breathingCircle">
+              <span class="breathing-label" id="breathingLabel">Iniciar</span>
+              <span class="breathing-timer-text" id="breathingTimer"></span>
+            </div>
+          </div>
+          <button class="btn-breathing" id="btnBreathing" onclick="toggleBreathing()">
+            ▶ Começar Respiração
+          </button>
+        </div>
+
+        <div style="margin-top: 30px; text-align: left; color: var(--warm-gray); line-height: 1.6;">
+          <h4 style="color: var(--dark); margin-bottom: 8px;">🌬️ Respire com o tempo</h4>
+          <p>Este timer foi criado para te guiar em um ritmo simples e restaurador:</p>
+          <p><strong style="color: var(--rose-gold);">inspire por 5 segundos, expire por 5 segundos, e repita.</strong>
+          </p>
+          <br>
+          <p>Enquanto o tempo corre, deixe o corpo encontrar o seu próprio compasso… sem pressa, sem cobrança.</p>
+          <p>Você pode usar o timer enquanto ouve os sons da natureza ou assiste aos vídeos de meditação.</p>
+          <p>Deixe que o som, a imagem e a respiração se encontrem, e sinta o ar renovar não só o corpo, mas também o
+            coração. 🌿</p>
+        </div>
+        <hr class="divider">
+        <div class="video-grid" id="videosRespira">
+          <!-- Preenchido pelo JS -->
+        </div>
+
+        <p class="mt-20 text-center" style="font-size: 13px; color: var(--warm-gray); font-style: italic;">🌸 Esses
+          vídeos foram selecionados por sua energia acolhedora e calmante. O conteúdo pertence aos seus respectivos
+          autores e está disponível no YouTube, onde você pode conhecer mais sobre o trabalho de cada criador.</p>
+      </div>
+    </section>
+    <!-- ============ ESPAÇO LÚDICO ============ -->
+    <section id="page-espaco" class="page">
+      <div class="cover-banner cover-espaco">
+        <h2>Espaço Lúdico</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🕹️</div>
+          <h2>🕹️ Jogos para Distrair</h2>
+          <p>Reservamos este cantinho lúdico para que você possa dar uma pausa nas preocupações médicas e focar apenas em algo leve, colorido e divertido.</p>
+          <p>Pequenos jogos são ótimos aliados para desviar a atenção de pensamentos ansiosos, exercitar a mente de forma saudável e trazer momentos deliciosos de descontração para o seu dia a dia. Escolha o seu favorito e divirta-se sem pressa! 🧩✨</p>
+        </div>
+        <div class="games-grid">
+          <div class="game-card" onclick="openGame('campo')">
+            <div class="game-card-cover campo">Campo Minado</div>
+            <div class="game-card-title">💣 Campo Minado</div>
+          </div>
+          <div class="game-card" onclick="openGame('flappy')">
+            <div class="game-card-cover flappy">Flappy Bird</div>
+            <div class="game-card-title">🐦 Flappy Bird</div>
+          </div>
+          <div class="game-card" onclick="openGame('velha')">
+            <div class="game-card-cover velha">Jogo da Velha</div>
+            <div class="game-card-title">⭕ Jogo da Velha</div>
+          </div>
+          <div class="game-card" onclick="openGame('forca')">
+            <div class="game-card-cover forca">Descubra a Palavra</div>
+            <div class="game-card-title">📝 Jogo da Palavra</div>
+          </div>
+          <div class="game-card" onclick="openGame('tetris')">
+            <div class="game-card-cover tetris">Tetris</div>
+            <div class="game-card-title">🧱 Tetris</div>
+          </div>
+          <div class="game-card" onclick="openGame('memoria')">
+            <div class="game-card-cover memoria">Memória</div>
+            <div class="game-card-title">🌸 Jogo da Memória</div>
+          </div>
+        </div>
+        <!-- Container dos jogos -->
+        <div class="game-container" id="game-campo">
+          <h3 class="text-center mb-20">💣 Campo Minado</h3>
+          <div class="game-status" id="mineStatus">Clique para jogar!</div>
+          <div class="minesweeper-board" id="mineBoard"></div>
+          <button class="btn-game" onclick="initMinesweeper()">🔄 Novo Jogo</button>
+          <button class="btn-game" onclick="closeGame()">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-flappy">
+          <h3 class="text-center mb-20">🐦 Flappy Bird</h3>
+          <canvas id="flappyCanvas" width="320" height="480"
+            style="display:block; margin:0 auto; border-radius:12px; box-shadow: var(--shadow-md); background:#87CEEB; max-width:100%;"></canvas>
+          <p class="text-center mt-20" style="color:var(--warm-gray); font-size:13px;">Toque ou pressione espaço para
+            voar</p>
+          <button class="btn-game" onclick="closeGame()">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-velha">
+          <h3 class="text-center mb-20">⭕ Jogo da Velha</h3>
+          <div class="game-status" id="velhaStatus">Sua vez (X)</div>
+          <div class="tic-tac-toe-board" id="velhaBoard"></div>
+          <button class="btn-game" onclick="initVelha()">🔄 Novo Jogo</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-forca">
+          <h3 class="text-center mb-20">📝 Descubra a Palavra</h3>
+          <div class="game-status" id="forcaStatus" style="margin-bottom:10px;"></div>
+          <div class="forca-word" id="forcaWord"></div>
+          <div class="forca-keyboard" id="forcaKeyboard"></div>
+          <button class="btn-game" onclick="initForca()" style="margin-top:20px;">🔄 Nova Palavra</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-tetris">
+          <h3 class="text-center mb-20">🧱 Tetris</h3>
+          <div class="game-status" id="tetrisScore" style="margin-bottom:10px; font-weight:bold; font-size:18px;">Pontos: 0</div>
+          <canvas id="tetrisCanvas" width="200" height="400"
+            style="display:block; margin:0 auto; border-radius:4px; box-shadow: var(--shadow-md); background:#111; max-width:100%; border: 4px solid var(--rose-gold);"></canvas>
+          <div style="display:flex; justify-content:center; gap:8px; margin-top:15px; flex-wrap:wrap;">
+            <button class="btn-game" onclick="tetrisMove(-1)" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">⬅️</button>
+            <button class="btn-game" onclick="tetrisRotate()" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">🔄</button>
+            <button class="btn-game" onclick="tetrisMove(1)" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">➡️</button>
+            <button class="btn-game" onclick="tetrisDrop()" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">⬇️</button>
+          </div>
+          <p class="text-center mt-10" style="color:var(--warm-gray); font-size:13px;">No computador, use as setas do teclado.</p>
+          <button class="btn-game" onclick="initTetris()" style="margin-top:15px;">🔄 Novo Jogo</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-memoria">
+          <h3 class="text-center mb-20">🌸 Jogo da Memória</h3>
+          <div class="game-status" id="memoriaStatus" style="margin-bottom:15px; font-weight:bold; color:var(--rose-gold);">Encontre os pares!</div>
+          <div class="memory-board" id="memoriaBoard"></div>
+          <button class="btn-game" onclick="initMemoria()" style="margin-top:20px;">🔄 Novo Jogo</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+      </div>
+    </section>
+    <!-- ============ PALAVRAS QUE INSPIRAM ============ -->
+    <section id="page-palavras" class="page">
+      <div class="cover-banner cover-palavras">
+        <h2>Palavras que Inspiram</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🌺</div>
+          <h2>📖 Palavras que Inspiram</h2>
+          <p>Existem mensagens e reflexões que funcionam como um verdadeiro abraço na alma quando mais precisamos. Selecionamos estes conteúdos com muito carinho para trazer esse afeto até você.</p>
+          <p>Reserve um tempo para ouvir essas palavras que renovam as energias, fortalecem o coração e trazem luz para os momentos em que nos sentimos mais vulneráveis. Você é mais forte do que imagina! 🌻</p>
+        </div>
+        <div class="video-grid" id="videosPalavras">
+          <!-- Preenchido pelo JS -->
+        </div>
+        <p class="mt-20 text-center" style="font-size: 13px; color: var(--warm-gray); font-style: italic;">🌸 Esses
+          vídeos foram selecionados por sua energia acolhedora e calmante. O conteúdo pertence aos seus respectivos
+          autores e está disponível no YouTube, onde você pode conhecer mais sobre o trabalho de cada criador.</p>
+      </div>
+    </section>
+    <!-- ============ SOM DE ACOLHIMENTO ============ -->
+    <section id="page-som" class="page">
+      <div class="cover-banner cover-som">
+        <h2>Som de Acolhimento</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🎧</div>
+          <h2>🎵 Som de Acolhimento</h2>
+          <p>Há momentos na nossa jornada em que tudo o que precisamos é de uma voz suave e palavras que acalmem o peito e renovem a nossa fé na vida.</p>
+          <p>Estes áudios foram separados com carinho para te acolher, trazer serenidade para a mente agitada e te lembrar da sua essência. Coloque seus fones de ouvido, feche os olhos e permita-se receber esse cuidado em forma de som. 🕊️</p>
+        </div>
+        <div class="video-grid" id="videosSom">
+          <!-- Preenchido pelo JS -->
+        </div>
+        <p class="mt-20 text-center" style="font-size: 13px; color: var(--warm-gray); font-style: italic;">🌸 Esses
+          vídeos foram selecionados por sua energia acolhedora e calmante. O conteúdo pertence aos seus respectivos
+          autores e está disponível no YouTube, onde você pode conhecer mais sobre o trabalho de cada criador.</p>
+      </div>
+    </section>
+    <!-- ============ MÚSICAS QUE ACALMAM ============ -->
+    <section id="page-musicas" class="page">
+      <div class="cover-banner cover-musicas">
+        <h2>Músicas que Acalmam</h2>
+      </div>
+      <div class="content-area">
+        <div class="page-intro">
+          <div class="page-icon">🌺</div>
+          <h2>🎶 Músicas de Esperança</h2>
+          <p style="font-weight: 700; color: var(--dark); font-style: italic; font-size: 17px; margin-bottom: 12px;">A
+            música tem o poder de tocar lugares dentro de nós que o medo não alcança.</p>
+          <p style="color: var(--warm-gray); margin-bottom: 8px;">Aqui, você encontra melodias escolhidas para despertar
+            leveza, alegria e esperança!</p>
+          <p style="color: var(--warm-gray);">Deixe o som te lembrar: ainda há doçura no caminho e você não está
+            sozinha.</p>
+        </div>
+
+        <div class="video-card mt-20" style="cursor: pointer;"
+          onclick="this.innerHTML='<iframe width=\'100%\' height=\'450\' src=\'https://www.youtube.com/embed/videoseries?list=PLKhxfdRyXtTf2Zvk2TgE44IAyiqTugeyT&autoplay=1\' title=\'Playlist Músicas de Esperança\' allow=\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\' allowfullscreen style=\'border:none;\'></iframe>'">
+          <div class="video-placeholder">
+            <img src="images/btn_musicas.png" alt="Capa da Playlist">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding: 16px; text-align: center; font-weight: 700; color: var(--dark);">Ouça a Playlist 🎵</div>
+        </div>
+        <p class="mt-20 text-center" style="font-size: 13px; color: var(--warm-gray); font-style: italic;">🌸 Essas
+          músicas foram selecionadas por sua energia acolhedora e calmante. O conteúdo pertence aos seus respectivos
+          autores e está disponível no Spotify e YouTube, onde você pode conhecer mais sobre o trabalho de cada criador.
+        </p>
+      </div>
+    </section>
+  </main>
+  <!-- Tally Script -->
+  <script src="https://tally.so/widgets/embed.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
