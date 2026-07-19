@@ -20,6 +20,9 @@
   <nav class="top-nav" id="topNav">
     <button class="btn-back" id="btnBack" onclick="navigateTo('home')" aria-label="Voltar">←</button>
     <span class="nav-title" id="navTitle">🌸 Florir</span>
+    <div class="nav-coins" onclick="navigateTo('jardim')" title="Suas pétalas">
+      🌸 <span class="coins-display">0</span>
+    </div>
     <div class="nav-streak" onclick="navigateTo('jardim')">
       <img src="images/regador.png" alt="Regador" style="width:20px; height:20px; object-fit:contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
       <span style="display:none;">🚿</span>
@@ -36,6 +39,9 @@
     <!-- ============ HOME ============ -->
     <section id="page-home" class="page active">
       <div class="cover-banner cover-home">
+        <div class="petal-rain" aria-hidden="true">
+          <span>🌸</span><span>🌷</span><span>🌸</span><span>💮</span><span>🌸</span><span>🌺</span>
+        </div>
         <h2>Florir</h2>
       </div>
       
@@ -70,58 +76,22 @@
           <p>Porque mesmo em tempos de incerteza, <strong>você continua florescendo.</strong> 🌸</p>
         </div>
 
+        <!-- MENSAGEM DO DIA -->
+        <div class="daily-msg-btn" onclick="showDailyMessage()">
+          <div class="daily-msg-icon">💌</div>
+          <div class="daily-msg-texts">
+            <strong>Mensagem do Dia</strong>
+            <span>Uma palavra de fé e coragem, só para você 🌷</span>
+          </div>
+          <div class="daily-msg-arrow">→</div>
+        </div>
+
         <!-- MISSÕES DO DIA -->
         <div class="missions-container">
           <h3 class="section-title">✨ Missões de Hoje</h3>
+          <p class="missions-reward-note">Cada missão vale <strong>+10 🌸 pétalas</strong> para gastar na Lojinha do
+            Jardim!</p>
           <div class="missions-list" id="missionsList">
-            <div class="mission-item" id="task-breathing" style="display:none;">
-              <div class="mission-check"></div>
-              <div class="mission-content">
-                <strong>Pausa para Respirar</strong>
-                <span>Respire por 10 segundos</span>
-              </div>
-              <span class="mission-badge">10s</span>
-            </div>
-            <div class="mission-item" id="task-lafora" style="display:none;">
-              <div class="mission-check"></div>
-              <div class="mission-content">
-                <strong>Observar o Mundo</strong>
-                <span>Olhe o clima na página "Lá Fora"</span>
-              </div>
-              <span class="mission-badge">3s</span>
-            </div>
-            <div class="mission-item" id="task-sementes" style="display:none;">
-              <div class="mission-check"></div>
-              <div class="mission-content">
-                <strong>Cultivar Coragem</strong>
-                <span>Leia um depoimento de coragem</span>
-              </div>
-              <span class="mission-badge">5s</span>
-            </div>
-            <div class="mission-item" id="task-jogo" style="display:none;">
-              <div class="mission-check"></div>
-              <div class="mission-content">
-                <strong>Dose de Leveza</strong>
-                <span>Termine uma partida de qualquer jogo</span>
-              </div>
-              <span class="mission-badge">🕹️</span>
-            </div>
-            <div class="mission-item" id="task-video" style="display:none;">
-              <div class="mission-check"></div>
-              <div class="mission-content">
-                <strong>Nutrir a Mente</strong>
-                <span>Assista a um vídeo de inspiração</span>
-              </div>
-              <span class="mission-badge">▶</span>
-            </div>
-            <div class="mission-item" id="task-form" style="display:none;">
-              <div class="mission-check"></div>
-              <div class="mission-content">
-                <strong>Relato Semanal</strong>
-                <span>Responda ao formulário de acompanhamento</span>
-              </div>
-              <span class="mission-badge">📅</span>
-            </div>
           </div>
         </div>
         <div class="section-label">📲 COMECE POR AQUI 🌻</div>
@@ -225,35 +195,54 @@
         <div class="page-intro">
           <div class="page-icon">🪴</div>
           <h2>Jardim da Constância</h2>
-          <p>Cada dia que você entra no aplicativo, uma gota de água é derramada no seu jardim, alimentando a sua <strong>Ofensiva</strong>!</p>
-          <p>Veja como ele está crescendo lindo e forte, acompanhando a sua jornada. A cada 5 dias seguidos, uma nova flor desabrocha! 🌸</p>
-        </div>
-        
-        <div class="garden-sky">
-          <div class="garden-sun">☀️</div>
-          <div class="garden-day-counter">Dia <span class="streak-count-display">0</span></div>
-        </div>
-        <div class="garden-ground" id="gardenContainer">
-          <!-- Rendered by JS -->
+          <p>Cada dia da sua jornada alimenta a sua <strong>Ofensiva</strong> — e ela nunca zera, apenas cresce com você!</p>
+          <p>A cada 5 dias, uma nova flor desabrocha no seu jardim: semente, broto, folhas, botão e, por fim, a flor inteira. 🌸</p>
         </div>
 
-        <div class="frequency-map-section">
-          <h3 class="text-center" style="margin: 30px 0 15px; font-family: 'Raleway', sans-serif; color: var(--dark);">📊 Meu Histórico de Regas</h3>
-          <p class="text-center" style="font-size: 13px; color: var(--warm-gray); margin-bottom: 15px;">Acompanhe sua constância. Quanto mais verde o dia, mais missões você completou!</p>
-          <div class="frequency-map" id="frequencyMap">
-             <!-- Rendered by JS -->
+        <div class="garden-scene" id="gardenScene">
+          <div class="gs-sky" id="gsSky">
+            <div class="gs-stars" aria-hidden="true"></div>
+            <div class="gs-celestial" id="gsCelestial"></div>
+            <div class="gs-cloud gs-c1">☁️</div>
+            <div class="gs-cloud gs-c2">☁️</div>
+            <div class="gs-cloud gs-c3">☁️</div>
+            <div class="gs-day-chip">🌱 Dia <span class="streak-count-display">0</span></div>
           </div>
-          <div class="map-legend">
-            <span>Menos</span>
-            <div class="legend-box level-0" title="Nenhuma"></div>
-            <div class="legend-box level-1" title="1 missão"></div>
-            <div class="legend-box level-2" title="2 missões"></div>
-            <div class="legend-box level-3" title="3+ missões"></div>
-            <span>Mais</span>
+          <div class="gs-hills" aria-hidden="true">
+            <div class="gs-hill gs-hill-1"></div>
+            <div class="gs-hill gs-hill-2"></div>
           </div>
+          <div class="gs-butterfly gs-b1" aria-hidden="true">🦋</div>
+          <div class="gs-butterfly gs-b2" aria-hidden="true">🦋</div>
+          <div class="gs-decor" id="gsDecor" aria-hidden="true"></div>
+          <div class="gs-ground">
+            <div class="gs-flowers" id="gardenContainer"></div>
+          </div>
+          <div class="gs-rain" id="gsRain" aria-hidden="true"></div>
+        </div>
+        <div class="garden-progress-msg" id="gardenMsg"></div>
+        <div class="text-center" style="margin-top:14px;">
+          <button class="btn-water" id="btnWater" onclick="waterGarden()">💧 Regar meu jardim</button>
+        </div>
+
+        <div class="shop-section">
+          <h3 class="section-title" style="text-align:center; margin-top:30px;">🛍️ Lojinha do Jardim</h3>
+          <p class="text-center" style="font-size:13px; color:var(--warm-gray); margin-bottom:10px;">
+            Complete missões para ganhar pétalas e decore o seu jardim com amiguinhos e enfeites!</p>
+          <div class="shop-balance">Você tem <strong><span class="coins-display">0</span> 🌸 pétalas</strong></div>
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+
+        <div class="progress-section">
+          <h3 class="text-center" style="margin: 30px 0 6px; font-family: 'Raleway', sans-serif; color: var(--dark);">📊 Minha Jornada</h3>
+          <p class="text-center" style="font-size: 13px; color: var(--warm-gray); margin-bottom: 18px;">Veja o quanto você tem se cuidado. Cada barrinha mostra as missões que você concluiu no dia. 🌸</p>
+          <div class="progress-stats" id="progressStats"><!-- Rendered by JS --></div>
+          <div class="week-chart" id="weekChart"><!-- Rendered by JS --></div>
+          <p class="week-chart-caption">Missões concluídas nos últimos 7 dias (até 3 por dia)</p>
         </div>
         
-        <div class="text-center mt-20">
+        <div class="text-center mt-20" style="margin-top: 15px;">
+          <button id="btnTestStreak" class="btn-game" style="background:#90a4ae; font-size:12px; padding:6px 15px; border-radius:15px; opacity:0.8; margin-bottom: 10px;" onclick="simulateNextDay()">🧪 Simular Próximo Dia (Teste)</button>
           <p style="color:var(--warm-gray); font-size:14px;">Continue entrando todos os dias para não perder sua ofensiva e ver novas flores nascerem!</p>
         </div>
       </div>
@@ -294,27 +283,34 @@
           <p>Este é o seu espaço para respirar, recomeçar e se reconectar com o agora. 🌿</p>
         </div>
         <div class="breathing-section">
+          <div class="breath-techniques" id="breathTechniques">
+            <!-- Renderizado pelo JS -->
+          </div>
+          <p class="breath-technique-desc" id="breathTechniqueDesc"></p>
           <div class="breathing-circle-container">
+            <div class="breathing-ripple" id="breathingRipple"></div>
             <div class="breathing-circle" id="breathingCircle">
               <span class="breathing-label" id="breathingLabel">Iniciar</span>
               <span class="breathing-timer-text" id="breathingTimer"></span>
             </div>
           </div>
+          <div class="breath-info" id="breathInfo"></div>
           <button class="btn-breathing" id="btnBreathing" onclick="toggleBreathing()">
             ▶ Começar Respiração
           </button>
         </div>
 
         <div style="margin-top: 30px; text-align: left; color: var(--warm-gray); line-height: 1.6;">
-          <h4 style="color: var(--dark); margin-bottom: 8px;">🌬️ Respire com o tempo</h4>
-          <p>Este timer foi criado para te guiar em um ritmo simples e restaurador:</p>
-          <p><strong style="color: var(--rose-gold);">inspire por 5 segundos, expire por 5 segundos, e repita.</strong>
-          </p>
+          <h4 style="color: var(--dark); margin-bottom: 8px;">🌬️ Escolha o seu ritmo</h4>
+          <p><strong style="color: var(--rose-gold);">Suave:</strong> inspire por 5 segundos e expire por 5. Perfeita
+            para começar.</p>
+          <p><strong style="color: var(--rose-gold);">Quadrada:</strong> inspire, segure, expire e segure — 4 segundos
+            cada. Ótima para acalmar pensamentos acelerados.</p>
+          <p><strong style="color: var(--rose-gold);">4-7-8:</strong> inspire por 4, segure por 7 e solte devagarinho
+            por 8. Ideal antes de dormir.</p>
           <br>
           <p>Enquanto o tempo corre, deixe o corpo encontrar o seu próprio compasso… sem pressa, sem cobrança.</p>
-          <p>Você pode usar o timer enquanto ouve os sons da natureza ou assiste aos vídeos de meditação.</p>
-          <p>Deixe que o som, a imagem e a respiração se encontrem, e sinta o ar renovar não só o corpo, mas também o
-            coração. 🌿</p>
+          <p>Você pode respirar enquanto ouve os sons da natureza ou assiste aos vídeos de meditação. 🌿</p>
         </div>
         <hr class="divider">
         <div class="video-grid" id="videosRespira">
@@ -362,6 +358,22 @@
           <div class="game-card" onclick="openGame('memoria')">
             <div class="game-card-cover memoria">Memória</div>
             <div class="game-card-title">🌸 Jogo da Memória</div>
+          </div>
+          <div class="game-card" onclick="openGame('g2048')">
+            <div class="game-card-cover g2048">2048 Zen</div>
+            <div class="game-card-title">🔢 2048 Zen</div>
+          </div>
+          <div class="game-card" onclick="openGame('pintar')">
+            <div class="game-card-cover pintar">Pintura</div>
+            <div class="game-card-title">🎨 Pintura Relaxante</div>
+          </div>
+          <div class="game-card" onclick="openGame('caca')">
+            <div class="game-card-cover caca">Caça-palavras</div>
+            <div class="game-card-title">🔤 Caça-palavras</div>
+          </div>
+          <div class="game-card" onclick="openGame('puzzle')">
+            <div class="game-card-cover puzzle">Quebra-cabeça</div>
+            <div class="game-card-title">🧩 Quebra-cabeça</div>
           </div>
         </div>
         <!-- Container dos jogos -->
@@ -412,9 +424,63 @@
         </div>
         <div class="game-container" id="game-memoria">
           <h3 class="text-center mb-20">🌸 Jogo da Memória</h3>
+          <div class="memory-level-badge" id="memoriaLevelBadge">Nível 1</div>
           <div class="game-status" id="memoriaStatus" style="margin-bottom:15px; font-weight:bold; color:var(--rose-gold);">Encontre os pares!</div>
           <div class="memory-board" id="memoriaBoard"></div>
-          <button class="btn-game" onclick="initMemoria()" style="margin-top:20px;">🔄 Novo Jogo</button>
+          <button class="btn-game" onclick="memoriaLevel=1;initMemoria()" style="margin-top:20px;">🔄 Recomeçar do Nível 1</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-g2048">
+          <h3 class="text-center mb-20">🔢 2048 Zen</h3>
+          <div class="game-howto">
+            <strong>Como jogar:</strong> use as setas (ou deslize o dedo) para empurrar todos os números para um
+            lado. Quando <strong>dois números iguais se encostam, eles viram um só, dobrando de valor</strong> (2 + 2 =
+            4, depois 4 + 4 = 8...). Vá juntando com calma para chegar em números cada vez maiores. Não há pressa nem
+            como perder rápido — é só relaxar! 🌸
+          </div>
+          <div class="game-status" id="g2048Status">Junte os números iguais!</div>
+          <div class="g2048-board" id="g2048Board"></div>
+          <div style="display:flex; justify-content:center; gap:8px; margin-top:15px; flex-wrap:wrap;">
+            <button class="btn-game" onclick="move2048('left')" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">⬅️</button>
+            <button class="btn-game" onclick="move2048('up')" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">⬆️</button>
+            <button class="btn-game" onclick="move2048('down')" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">⬇️</button>
+            <button class="btn-game" onclick="move2048('right')" style="flex:1; min-width:60px; padding:12px 0; font-size:20px;">➡️</button>
+          </div>
+          <p class="text-center mt-10" style="color:var(--warm-gray); font-size:13px;">Deslize o dedo no tabuleiro ou use as setas.</p>
+          <button class="btn-game" onclick="init2048()" style="margin-top:10px;">🔄 Novo Jogo</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-pintar">
+          <h3 class="text-center mb-20">🎨 Pintura Relaxante</h3>
+          <div class="game-status" id="pintarStatus">Pinte pelos números!</div>
+          <div class="paint-palette" id="paintPalette"></div>
+          <div class="paint-board" id="paintBoard"></div>
+          <button class="btn-game" onclick="nextPaintTemplate()" style="margin-top:15px;">🖼️ Próximo Desenho</button>
+          <button class="btn-game" onclick="initPintar()">🧽 Limpar</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-caca">
+          <h3 class="text-center mb-20">🔤 Caça-palavras</h3>
+          <div class="game-howto">
+            <strong>Como jogar:</strong> as palavras estão escondidas na grade — em pé, deitadas ou na diagonal.
+            Toque na <strong>primeira letra</strong> e depois na <strong>última letra</strong> de uma palavra da lista.
+            Se acertar, ela fica marcada. Sem pressa, aproveite! 🌸
+          </div>
+          <div class="game-status" id="cacaStatus">Encontre as palavras escondidas!</div>
+          <div class="caca-grid" id="cacaGrid"></div>
+          <div class="caca-words" id="cacaWords"></div>
+          <button class="btn-game" onclick="initCaca()" style="margin-top:15px;">🔄 Novo Jogo</button>
+          <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
+        </div>
+        <div class="game-container" id="game-puzzle">
+          <h3 class="text-center mb-20">🧩 Quebra-cabeça</h3>
+          <div class="game-howto">
+            <strong>Como jogar:</strong> toque em uma peça vizinha ao espaço vazio para deslizá-la. Vá organizando até
+            a imagem ficar completa, com os números de 1 a 8 em ordem. Com calma, você chega lá! 💗
+          </div>
+          <div class="game-status" id="puzzleStatus">Deslize as peças para montar a imagem!</div>
+          <div class="puzzle-board" id="puzzleBoard"></div>
+          <button class="btn-game" onclick="initPuzzle()" style="margin-top:15px;">🔄 Embaralhar</button>
           <button class="btn-game" onclick="closeGame(true)">← Voltar</button>
         </div>
       </div>
@@ -476,8 +542,7 @@
             sozinha.</p>
         </div>
 
-        <div class="video-card mt-20" style="cursor: pointer;"
-          onclick="this.innerHTML='<iframe width=\'100%\' height=\'450\' src=\'https://www.youtube.com/embed/videoseries?list=PLKhxfdRyXtTf2Zvk2TgE44IAyiqTugeyT&autoplay=1\' title=\'Playlist Músicas de Esperança\' allow=\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\' allowfullscreen style=\'border:none;\'></iframe>'">
+        <div class="video-card mt-20" style="cursor: pointer;" id="playlistCard" onclick="playPlaylist(this)">
           <div class="video-placeholder">
             <img src="images/btn_musicas.png" alt="Capa da Playlist">
             <div class="play-btn"></div>
@@ -491,6 +556,62 @@
       </div>
     </section>
   </main>
+
+  <!-- ====== ONBOARDING (primeiro acesso) ====== -->
+  <div class="overlay" id="onboardingOverlay" style="display:none;">
+    <div class="overlay-card">
+      <div id="onboardStep1">
+        <div class="overlay-flower">🌷</div>
+        <h2>Bem-vinda ao Florir</h2>
+        <p>Que alegria ter você aqui! Para guardar o seu jardim e o seu progresso, digite o seu <strong>nome
+            completo</strong>.</p>
+        <p class="overlay-hint">Você só precisa fazer isso uma única vez. 💗</p>
+        <input type="text" id="onboardName" class="overlay-input" placeholder="Seu nome completo" autocomplete="name"
+          autocapitalize="words">
+        <p class="overlay-error" id="onboardError" style="display:none;"></p>
+        <button class="btn-primary" onclick="onboardContinue()">Continuar 🌸</button>
+      </div>
+      <div id="onboardStep2" style="display:none;">
+        <div class="overlay-flower">💗</div>
+        <h2>Seu nome está certinho?</h2>
+        <p>Ele será usado para acompanhar o seu progresso com carinho durante toda a pesquisa.</p>
+        <p class="onboard-name-preview" id="onboardNamePreview"></p>
+        <button class="btn-primary" onclick="onboardConfirm()">Sim, sou eu! 💗</button>
+        <button class="btn-secondary" onclick="onboardBack()">✏️ Corrigir meu nome</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== POP-UP DE CARINHO ====== -->
+  <div class="overlay" id="lovePopup" style="display:none;">
+    <div class="overlay-card love-card">
+      <div class="overlay-flower" id="loveEmoji">🌸</div>
+      <p class="love-message" id="loveMessage"></p>
+      <button class="btn-primary" onclick="closeLovePopup()">Continuar florescendo 💗</button>
+    </div>
+  </div>
+
+  <!-- ====== MENSAGEM DO DIA ====== -->
+  <div class="overlay" id="dailyMsgOverlay" style="display:none;">
+    <div class="overlay-card daily-msg-card">
+      <div class="daily-msg-card-icon" id="dailyMsgCardIcon">🌷</div>
+      <div class="daily-msg-badge">Mensagem do Dia</div>
+      <p class="daily-msg-quote" id="dailyMsgQuote"></p>
+      <p class="daily-msg-source" id="dailyMsgSource"></p>
+      <button class="btn-primary" onclick="closeDailyMessage()">Amém, guardei no coração 💗</button>
+    </div>
+  </div>
+
+  <!-- ====== TOAST ====== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ====== NOTIFICAÇÃO DE CARINHO (cantinho) ====== -->
+  <div class="corner-notif" id="cornerNotif" role="status" aria-live="polite">
+    <span class="corner-notif-icon" id="cornerNotifIcon">🌸</span>
+    <span class="corner-notif-text" id="cornerNotifText"></span>
+    <button class="corner-notif-close" onclick="hideCornerNotif()" aria-label="Fechar">×</button>
+  </div>
+
   <!-- Tally Script -->
   <script src="https://tally.so/widgets/embed.js"></script>
   <script src="app.js"></script>

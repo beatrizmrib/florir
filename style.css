@@ -99,6 +99,7 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-right: 132px; /* espaço para as pétalas e a ofensiva à direita */
 }
 
 /* --- Bottom Navigation --- */
@@ -998,93 +999,379 @@ body {
     mix-blend-mode: multiply;
   }
 
-  /* --- Garden Page --- */
-  .garden-sky {
-    height: 120px;
-    background: linear-gradient(to bottom, #87CEEB, #e0f6ff);
-    border-radius: var(--radius) var(--radius) 0 0;
+  /* --- Jardim da Constância (cenário) --- */
+  .garden-scene {
     position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    min-height: 440px;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
   }
-  
-  .garden-sun {
-    font-size: 60px;
+
+  /* Colinas ao fundo (profundidade) */
+  .gs-hills {
     position: absolute;
-    top: 10px;
-    right: 20px;
-    animation: floatSun 4s ease-in-out infinite alternate;
+    left: 0;
+    right: 0;
+    bottom: 180px;
+    height: 130px;
+    z-index: 1;
+    pointer-events: none;
   }
-  
-  @keyframes floatSun {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-10px); }
+
+  .gs-hill {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 0 0;
   }
-  
-  .garden-day-counter {
-    background: rgba(255, 255, 255, 0.8);
-    padding: 8px 20px;
-    border-radius: 20px;
+
+  .gs-hill-1 {
+    left: -12%;
+    width: 72%;
+    height: 100px;
+    background: linear-gradient(to bottom, #aed581, #8bc34a);
+    opacity: 0.9;
+  }
+
+  .gs-hill-2 {
+    right: -14%;
+    width: 80%;
+    height: 130px;
+    background: linear-gradient(to bottom, #9ccc65, #7cb342);
+    opacity: 0.95;
+  }
+
+  .garden-scene.gs-sunset .gs-hill { filter: saturate(0.85) brightness(0.92) sepia(0.15); }
+  .garden-scene.gs-night .gs-hill { filter: brightness(0.4) saturate(0.7); }
+
+  .gs-sky {
+    position: absolute;
+    inset: 0;
+    transition: background 2s ease;
+    z-index: 0;
+  }
+
+  .garden-scene.gs-day .gs-sky {
+    background: linear-gradient(to bottom, #7ec8f5 0%, #b3e0fb 45%, #e8f7ff 100%);
+  }
+
+  .garden-scene.gs-sunset .gs-sky {
+    background: linear-gradient(to bottom, #ff9a9e 0%, #fbc687 55%, #ffe8d6 100%);
+  }
+
+  .garden-scene.gs-night .gs-sky {
+    background: linear-gradient(to bottom, #0f172a 0%, #1e293b 55%, #33415e 100%);
+  }
+
+  .gs-stars {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(1.5px 1.5px at 30px 40px, #fff, transparent),
+      radial-gradient(2px 2px at 110px 80px, #fff8, transparent),
+      radial-gradient(1.5px 1.5px at 200px 30px, #fff, transparent),
+      radial-gradient(2px 2px at 280px 90px, #fffa, transparent),
+      radial-gradient(1.5px 1.5px at 350px 50px, #fff, transparent);
+    background-size: 400px 160px;
+    opacity: 0;
+    transition: opacity 2s;
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
+
+  .garden-scene.gs-night .gs-stars {
+    opacity: 0.9;
+  }
+
+  @keyframes twinkle {
+    from { filter: brightness(0.8); }
+    to { filter: brightness(1.3); }
+  }
+
+  .gs-celestial {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    transition: background 2s, box-shadow 2s;
+  }
+
+  .garden-scene.gs-day .gs-celestial {
+    background: radial-gradient(circle, #fffde7 25%, #ffd54f 100%);
+    box-shadow: 0 0 50px 18px rgba(255, 213, 79, 0.55);
+    animation: sunPulse 5s ease-in-out infinite alternate;
+  }
+
+  .garden-scene.gs-sunset .gs-celestial {
+    background: radial-gradient(circle, #fff3e0 20%, #ff8a65 100%);
+    box-shadow: 0 0 55px 20px rgba(255, 138, 101, 0.5);
+  }
+
+  .garden-scene.gs-night .gs-celestial {
+    background: radial-gradient(circle at 35% 35%, #fafafa 40%, #cfd8dc 100%);
+    box-shadow: 0 0 35px 12px rgba(255, 255, 255, 0.25);
+  }
+
+  @keyframes sunPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+  }
+
+  .gs-cloud {
+    position: absolute;
+    font-size: 42px;
+    opacity: 0.85;
+    z-index: 1;
+    animation: gsFloatCloud linear infinite;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+  }
+
+  .garden-scene.gs-night .gs-cloud {
+    opacity: 0.25;
+  }
+
+  .gs-c1 { top: 18px; animation-duration: 42s; }
+  .gs-c2 { top: 62px; font-size: 54px; animation-duration: 60s; animation-delay: -20s; opacity: 0.65; }
+  .gs-c3 { top: 38px; font-size: 32px; animation-duration: 75s; animation-delay: -45s; }
+
+  @keyframes gsFloatCloud {
+    from { left: -80px; }
+    to { left: 105%; }
+  }
+
+  .gs-day-chip {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 8px 18px;
+    border-radius: 30px;
     font-family: 'Raleway', sans-serif;
-    font-weight: bold;
-    color: #4CAF50;
-    font-size: 24px;
+    font-weight: 800;
+    font-size: 18px;
+    color: #2e7d32;
     box-shadow: var(--shadow-sm);
+    z-index: 5;
   }
-  
-  .garden-ground {
-    min-height: 200px;
-    background: linear-gradient(to bottom, #795548, #5d4037);
-    border-radius: 0 0 var(--radius) var(--radius);
+
+  .gs-butterfly {
+    position: absolute;
+    font-size: 22px;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+  }
+
+  .gs-b1 {
+    animation: flyPath1 14s ease-in-out infinite;
+  }
+
+  .gs-b2 {
+    font-size: 17px;
+    animation: flyPath2 19s ease-in-out infinite;
+  }
+
+  @keyframes flyPath1 {
+    0% { top: 55%; left: -5%; transform: rotate(10deg); }
+    25% { top: 30%; left: 30%; transform: rotate(-12deg) scale(1.1); }
+    50% { top: 48%; left: 60%; transform: rotate(8deg); }
+    75% { top: 26%; left: 82%; transform: rotate(-10deg) scale(0.95); }
+    100% { top: 55%; left: 105%; transform: rotate(10deg); }
+  }
+
+  @keyframes flyPath2 {
+    0% { top: 35%; left: 105%; transform: scaleX(-1) rotate(-8deg); }
+    30% { top: 55%; left: 65%; transform: scaleX(-1) rotate(10deg) scale(1.05); }
+    60% { top: 32%; left: 35%; transform: scaleX(-1) rotate(-10deg); }
+    100% { top: 50%; left: -6%; transform: scaleX(-1) rotate(8deg); }
+  }
+
+  .gs-ground {
     position: relative;
+    z-index: 2;
+    margin-top: auto;
+    background:
+      linear-gradient(to bottom, transparent 0, transparent 12px, #7cb342 12px, #66a03a 44px, #795548 44px, #5d4037 100%);
+    padding: 0 12px;
+    min-height: 210px;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .gs-ground::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background-image: repeating-linear-gradient(80deg, transparent 0 6px, #558b2f 6px 8px, transparent 8px 14px),
+      repeating-linear-gradient(100deg, transparent 0 9px, #689f38 9px 11px, transparent 11px 18px);
+    opacity: 0.9;
+  }
+
+  .gs-flowers {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    padding: 30px 20px 20px;
-    gap: 20px;
     justify-content: center;
-    box-shadow: inset 0 10px 20px rgba(0,0,0,0.2);
-    border-top: 4px solid #4e342e;
-  }
-  
-  .garden-plant {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    width: 50px;
-    animation: growPlant 1s ease-out forwards;
-    transform-origin: bottom center;
-  }
-  
-  .garden-emoji {
-    font-size: 40px;
-    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
-  }
-  
-  .garden-soil {
-    width: 60px;
-    height: 15px;
-    background: #5d4037;
-    border-radius: 50%;
-    margin-top: -10px;
-  }
-  
-  @keyframes growPlant {
-    0% { transform: scale(0) translateY(20px); opacity: 0; }
-    50% { transform: scale(1.2) translateY(-5px); opacity: 1; }
-    100% { transform: scale(1) translateY(0); opacity: 1; }
-  }
-  
-  @keyframes swayFlower {
-    0% { transform: rotate(-8deg); }
-    100% { transform: rotate(8deg); }
+    gap: 2px 4px;
+    width: 100%;
+    padding: 10px 0 26px;
   }
 
-  .garden-plant.full-flower .garden-emoji {
-    animation: swayFlower 3s ease-in-out infinite alternate;
+  .gs-plant {
+    position: relative;
+    animation: gsGrow 0.9s cubic-bezier(.34, 1.56, .64, 1) backwards;
     transform-origin: bottom center;
+  }
+
+  @keyframes gsGrow {
+    from { transform: scale(0) translateY(30px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .gs-plant.gs-full svg {
+    animation: gsSway 4s ease-in-out infinite alternate;
+    transform-origin: 50% 90%;
+  }
+
+  .gs-plant:nth-child(odd).gs-full svg {
+    animation-duration: 5s;
+    animation-delay: -2s;
+  }
+
+  @keyframes gsSway {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(4deg); }
+  }
+
+  .gs-plant .fl-head {
+    animation: gsBloomPulse 6s ease-in-out infinite alternate;
+    transform-origin: 40px 38px;
+  }
+
+  @keyframes gsBloomPulse {
+    from { transform: scale(1) rotate(-2deg); }
+    to { transform: scale(1.04) rotate(2deg); }
+  }
+
+  .gs-plant .fl-bud {
+    animation: gsBudWiggle 3.5s ease-in-out infinite alternate;
+    transform-origin: 40px 54px;
+  }
+
+  @keyframes gsBudWiggle {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+  }
+
+  .fl-sparkle {
+    animation: sparkleBlink 2.2s ease-in-out infinite;
+  }
+
+  .fl-sparkle.s2 {
+    animation-delay: 1.1s;
+  }
+
+  @keyframes sparkleBlink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  .gs-growing {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+  }
+
+  .gs-stage-label {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--rose-gold);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .gs-rain {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .gs-drop {
+    position: absolute;
+    top: -30px;
+    animation: dropFall 1.4s ease-in forwards;
+  }
+
+  @keyframes dropFall {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(340px); opacity: 0; }
+  }
+
+  /* Mensagem de progresso do jardim (abaixo do cenário, não cobre a semente) */
+  .garden-progress-msg {
+    margin: 14px auto 0;
+    max-width: 440px;
+    background: linear-gradient(135deg, #fff3e0, #fde0ec);
+    border: 1px solid var(--pink-200);
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .gpm-progress {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--dark);
+  }
+
+  .gpm-strength {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--rose-gold);
+    line-height: 1.4;
+  }
+
+  .btn-water {
+    background: linear-gradient(135deg, #4fc3f7, #0288d1);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(2, 136, 209, 0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .btn-water:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 30px rgba(2, 136, 209, 0.45);
+  }
+
+  .btn-water:active {
+    transform: scale(0.97);
   }
 
   /* --- Missions --- */
@@ -1272,7 +1559,12 @@ body {
     max-width: 320px;
     margin: 0 auto;
   }
-  
+
+  .memory-board.memory-compact {
+    gap: 6px;
+    max-width: 340px;
+  }
+
   .memory-card {
     aspect-ratio: 1;
     background: var(--pink-200);
@@ -1285,6 +1577,15 @@ body {
     transition: transform 0.4s, background 0.4s;
     transform-style: preserve-3d;
     box-shadow: var(--shadow-sm);
+  }
+
+  .memory-compact .memory-card {
+    font-size: 24px;
+    border-radius: 8px;
+  }
+
+  .memory-compact .memory-card::before {
+    font-size: 15px;
   }
   
   .memory-card.flipped {
@@ -1458,6 +1759,1141 @@ body {
     100% {
       background-position: 200% 0;
     }
+  }
+
+  /* --- Pétalas caindo (capa da Home) --- */
+  .petal-rain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .petal-rain span {
+    position: absolute;
+    top: -40px;
+    font-size: 18px;
+    opacity: 0.85;
+    animation: petalFall linear infinite;
+  }
+
+  .petal-rain span:nth-child(1) { left: 8%; animation-duration: 9s; }
+  .petal-rain span:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: -4s; font-size: 14px; }
+  .petal-rain span:nth-child(3) { left: 45%; animation-duration: 10s; animation-delay: -7s; }
+  .petal-rain span:nth-child(4) { left: 62%; animation-duration: 13s; animation-delay: -2s; font-size: 15px; }
+  .petal-rain span:nth-child(5) { left: 78%; animation-duration: 11s; animation-delay: -8s; }
+  .petal-rain span:nth-child(6) { left: 90%; animation-duration: 14s; animation-delay: -5s; font-size: 13px; }
+
+  @keyframes petalFall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(340px) rotate(360deg); }
+  }
+
+  /* --- Overlays (onboarding e pop-up de carinho) --- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(61, 43, 48, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: overlayFade 0.3s ease;
+  }
+
+  @keyframes overlayFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .overlay-card {
+    background: linear-gradient(160deg, #fffdfb, var(--pink-50));
+    border-radius: 24px;
+    padding: 32px 26px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(61, 43, 48, 0.35);
+    border: 1px solid var(--pink-200);
+    animation: cardPop 0.45s cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  @keyframes cardPop {
+    from { transform: scale(0.7) translateY(30px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .overlay-flower {
+    font-size: 52px;
+    margin-bottom: 8px;
+    animation: flowerBounce 2.5s ease-in-out infinite alternate;
+    display: inline-block;
+  }
+
+  @keyframes flowerBounce {
+    from { transform: translateY(0) rotate(-4deg); }
+    to { transform: translateY(-6px) rotate(4deg); }
+  }
+
+  .overlay-card h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 22px;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .overlay-card p {
+    color: var(--warm-gray);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .overlay-hint {
+    font-size: 13px !important;
+    font-style: italic;
+  }
+
+  .overlay-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--pink-200);
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    color: var(--dark);
+    background: var(--white);
+    margin-bottom: 14px;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    text-align: center;
+  }
+
+  .overlay-input:focus {
+    border-color: var(--pink-400);
+    box-shadow: 0 0 0 4px rgba(236, 122, 151, 0.15);
+  }
+
+  .overlay-error {
+    color: #d32f2f;
+    font-size: 13px !important;
+    font-weight: 700;
+  }
+
+  .onboard-name-preview {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px !important;
+    color: var(--rose-gold) !important;
+    font-weight: 700;
+    background: var(--pink-100);
+    padding: 14px;
+    border-radius: 14px;
+    margin: 16px 0 !important;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink-400), var(--rose-gold));
+    border: none;
+    padding: 15px 24px;
+    border-radius: 30px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(224, 77, 116, 0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(224, 77, 116, 0.45);
+  }
+
+  .btn-secondary {
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--pink-300);
+    padding: 12px 24px;
+    border-radius: 30px;
+    color: var(--rose-gold);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background var(--transition);
+  }
+
+  .btn-secondary:hover {
+    background: var(--pink-100);
+  }
+
+  .love-card .love-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.6;
+    margin: 8px 0 20px;
+  }
+
+  /* --- Toast --- */
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    background: var(--dark);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
+    z-index: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.34, 1.56, .64, 1);
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* --- Polimento geral --- */
+  .welcome-box {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-box::after {
+    content: '🌸';
+    position: absolute;
+    font-size: 110px;
+    opacity: 0.06;
+    right: -24px;
+    bottom: -30px;
+    transform: rotate(-15deg);
+  }
+
+  .mission-item {
+    border-left: 4px solid var(--pink-300);
+  }
+
+  .mission-item.completed {
+    border-left-color: #4CAF50;
+  }
+
+  .mission-item:not(.completed):hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* --- Moedas (pétalas) --- */
+  .nav-coins {
+    position: absolute;
+    right: 82px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--pink-100);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 800;
+    color: var(--pink-500);
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform var(--transition);
+  }
+
+  .nav-coins:hover {
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .missions-reward-note {
+    font-size: 12px;
+    color: var(--warm-gray);
+    margin: -6px 0 12px;
+  }
+
+  .missions-reward-note strong {
+    color: var(--pink-500);
+  }
+
+  /* --- Barra de progresso das missões --- */
+  .mission-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .mission-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--pink-100);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .mission-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .mission-progress-text {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--rose-gold);
+    white-space: nowrap;
+  }
+
+  /* --- Notificação de carinho (cantinho) --- */
+  .corner-notif {
+    position: fixed;
+    top: 62px;
+    right: 12px;
+    z-index: 450;
+    max-width: 310px;
+    background: linear-gradient(150deg, #fffdfb, var(--pink-50));
+    border: 1px solid var(--pink-200);
+    border-left: 4px solid var(--pink-400);
+    border-radius: 16px;
+    padding: 12px 34px 12px 12px;
+    box-shadow: 0 8px 30px rgba(183, 110, 121, 0.30);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    opacity: 0;
+    transform: translateX(120%);
+    pointer-events: none;
+    transition: transform 0.5s cubic-bezier(.34, 1.3, .64, 1), opacity 0.4s ease;
+  }
+
+  .corner-notif.show {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .corner-notif-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    animation: flowerBounce 2.5s ease-in-out infinite alternate;
+  }
+
+  .corner-notif-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.45;
+  }
+
+  .corner-notif-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--warm-gray);
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px;
+  }
+
+  /* --- Lojinha do Jardim --- */
+  .shop-section {
+    margin-top: 10px;
+  }
+
+  .shop-balance {
+    text-align: center;
+    background: var(--pink-100);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 14px;
+    color: var(--dark);
+    width: fit-content;
+    margin: 0 auto 16px;
+  }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (min-width: 480px) {
+    .shop-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .shop-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid transparent;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .shop-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .shop-item.owned {
+    border-color: #a5d6a7;
+    background: #f1f8e9;
+  }
+
+  .shop-item-emoji {
+    font-size: 36px;
+    margin-bottom: 6px;
+  }
+
+  .shop-item-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shop-item-buy {
+    background: linear-gradient(135deg, var(--pink-300), var(--rose-gold));
+    border: none;
+    padding: 7px 16px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition);
+  }
+
+  .shop-item-buy:hover {
+    transform: scale(1.06);
+  }
+
+  .shop-item-buy.disabled {
+    opacity: 0.45;
+    filter: grayscale(0.4);
+  }
+
+  .shop-item-owned {
+    font-size: 12px;
+    font-weight: 800;
+    color: #2e7d32;
+  }
+
+  /* --- Decorações compradas no jardim --- */
+  .gs-decor {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .gs-decor-item {
+    position: absolute;
+    line-height: 1;
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.28));
+    animation-fill-mode: both;
+  }
+
+  /* Sombrinha de contato: faz o item parecer "assentado" no chão */
+  .gs-decor-item.on-ground::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.14em;
+    width: 82%;
+    height: 0.2em;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0) 72%);
+    border-radius: 50%;
+    z-index: -1;
+  }
+
+  /* Aparecimento suave ao entrar no jardim */
+  .gs-decor-item {
+    animation-name: decoAppear;
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  @keyframes decoAppear {
+    from { opacity: 0; transform: translateY(8px) scale(0.6); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Animações genéricas (aplicadas por item pela loja) */
+  .anim-static { }
+
+  .anim-crawl { animation: decoCrawl 12s ease-in-out infinite alternate; }
+  .anim-crawl-slow { animation: decoCrawl 26s ease-in-out infinite alternate; }
+
+  @keyframes decoCrawl {
+    from { transform: translateX(0); }
+    to { transform: translateX(45px); }
+  }
+
+  .anim-hop { animation: decoHop 2.4s ease-in-out infinite; }
+
+  @keyframes decoHop {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-12px); }
+    55% { transform: translateY(-12px); }
+  }
+
+  .anim-bob { animation: decoBob 3s ease-in-out infinite alternate; }
+
+  @keyframes decoBob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+  }
+
+  .anim-sway { animation: decoSway 4s ease-in-out infinite alternate; transform-origin: bottom center; }
+
+  @keyframes decoSway {
+    from { transform: rotate(-6deg); }
+    to { transform: rotate(6deg); }
+  }
+
+  .anim-fly { animation: decoFly 10s ease-in-out infinite; }
+
+  @keyframes decoFly {
+    0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+    25% { transform: translate(40px, -16px) rotate(8deg); }
+    50% { transform: translate(85px, 4px) rotate(-6deg); }
+    75% { transform: translate(35px, 18px) rotate(10deg); }
+  }
+
+  .anim-float { animation: decoFloat 6s ease-in-out infinite alternate; }
+
+  @keyframes decoFloat {
+    from { transform: translateY(0) rotate(-4deg); }
+    to { transform: translateY(-14px) rotate(4deg); }
+  }
+
+  .anim-float-glow {
+    animation: decoFloat 6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 9px rgba(255, 241, 118, 0.85));
+  }
+
+  .anim-glow {
+    animation: decoGlow 4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+  }
+
+  @keyframes decoGlow {
+    from { opacity: 0.8; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.06); }
+  }
+
+  /* --- Botão Mensagem do Dia (home) --- */
+  .daily-msg-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #fff3e0, #fde0ec);
+    border: 1px solid var(--pink-200);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .daily-msg-btn::after {
+    content: '✨';
+    position: absolute;
+    font-size: 90px;
+    opacity: 0.08;
+    right: -16px;
+    top: -20px;
+    transform: rotate(-12deg);
+  }
+
+  .daily-msg-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .daily-msg-icon {
+    font-size: 34px;
+    animation: flowerBounce 2.5s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+
+  .daily-msg-texts {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .daily-msg-texts strong {
+    font-family: 'Raleway', sans-serif;
+    font-size: 16px;
+    color: var(--dark);
+  }
+
+  .daily-msg-texts span {
+    font-size: 12px;
+    color: var(--warm-gray);
+  }
+
+  .daily-msg-arrow {
+    color: var(--rose-gold);
+    font-weight: bold;
+    font-size: 22px;
+  }
+
+  /* --- Card da Mensagem do Dia (popup) --- */
+  .daily-msg-card {
+    background: linear-gradient(165deg, #fffdfb, #fdeef4);
+  }
+
+  .daily-msg-card-icon {
+    font-size: 50px;
+    margin-bottom: 6px;
+    animation: flowerBounce 2.5s ease-in-out infinite alternate;
+    display: inline-block;
+  }
+
+  .daily-msg-badge {
+    display: inline-block;
+    background: var(--pink-100);
+    color: var(--rose-gold);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .daily-msg-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--dark);
+    margin-bottom: 12px !important;
+  }
+
+  .daily-msg-source {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--rose-gold);
+    margin-bottom: 20px !important;
+  }
+
+  /* --- Minha Jornada (estatísticas + gráfico) --- */
+  .progress-section {
+    margin-top: 10px;
+  }
+
+  .progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .stat-tile {
+    background: linear-gradient(160deg, #fff, var(--pink-50));
+    border-radius: var(--radius-sm);
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 3px solid var(--pink-300);
+  }
+
+  .stat-num {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    color: var(--pink-500);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--warm-gray);
+    margin-top: 6px;
+    line-height: 1.25;
+  }
+
+  .week-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
+    height: 150px;
+    background: linear-gradient(to bottom, transparent, var(--pink-50));
+    border-radius: var(--radius-sm);
+    padding: 10px 8px 0;
+  }
+
+  .week-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .week-count {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--rose-gold);
+    height: 14px;
+  }
+
+  .week-bar-track {
+    width: 70%;
+    max-width: 30px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    background: rgba(183, 110, 121, 0.08);
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+  }
+
+  .week-bar-fill {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(to top, var(--pink-400), var(--pink-200));
+    transition: height 0.6s cubic-bezier(.34, 1.4, .64, 1);
+    min-height: 4px;
+  }
+
+  .week-bar-fill.lvl-0 { background: #ececec; }
+  .week-bar-fill.lvl-1 { background: linear-gradient(to top, #ffcc80, #ffe0b2); }
+  .week-bar-fill.lvl-2 { background: linear-gradient(to top, #f48fb1, #f8bbd0); }
+  .week-bar-fill.lvl-3 { background: linear-gradient(to top, #66bb6a, #a5d6a7); }
+
+  .week-col.today .week-bar-track {
+    background: rgba(224, 77, 116, 0.15);
+    box-shadow: 0 0 0 2px var(--pink-300);
+    border-radius: 8px;
+  }
+
+  .week-day {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--warm-gray);
+  }
+
+  .week-col.today .week-day {
+    color: var(--pink-500);
+    font-weight: 800;
+  }
+
+  .week-chart-caption {
+    text-align: center;
+    font-size: 12px;
+    color: var(--warm-gray);
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  /* --- Caixa "como jogar" --- */
+  .game-howto {
+    background: var(--pink-50);
+    border: 1px dashed var(--pink-300);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--warm-gray);
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .game-howto strong {
+    color: var(--rose-gold);
+  }
+
+  /* --- Respiração: técnicas e ondas --- */
+  .breath-techniques {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .breath-chip {
+    background: var(--white);
+    border: 2px solid var(--pink-200);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--warm-gray);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .breath-chip.active {
+    background: linear-gradient(135deg, var(--pink-300), var(--rose-gold));
+    border-color: transparent;
+    color: white;
+    box-shadow: var(--shadow-md);
+  }
+
+  .breath-technique-desc {
+    font-size: 13px;
+    color: var(--warm-gray);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .breathing-ripple {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .breathing-ripple.active::before,
+  .breathing-ripple.active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--pink-300);
+    animation: rippleOut 4s ease-out infinite;
+    opacity: 0;
+  }
+
+  .breathing-ripple.active::after {
+    animation-delay: 2s;
+  }
+
+  @keyframes rippleOut {
+    0% { transform: scale(0.85); opacity: 0.7; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+
+  .breathing-circle.phase-inspire {
+    background: linear-gradient(135deg, #b3e5fc, var(--pink-300));
+  }
+
+  .breathing-circle.phase-segure {
+    background: linear-gradient(135deg, #d1c4e9, var(--pink-300));
+  }
+
+  .breathing-circle.phase-expire {
+    background: linear-gradient(135deg, var(--pink-200), var(--pink-400));
+  }
+
+  .breath-info {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rose-gold);
+    margin-bottom: 14px;
+    min-height: 18px;
+  }
+
+  /* --- Jogo da Memória: nível e cartas --- */
+  .memory-level-badge {
+    text-align: center;
+    background: linear-gradient(135deg, var(--pink-300), var(--rose-gold));
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 18px;
+    border-radius: 20px;
+    width: fit-content;
+    margin: 0 auto 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .memory-card::before {
+    content: '🌸';
+    font-size: 20px;
+    opacity: 0.35;
+  }
+
+  .memory-card.flipped::before,
+  .memory-card.matched::before {
+    content: none;
+  }
+
+  /* --- 2048 Zen --- */
+  .g2048-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-width: 300px;
+    margin: 0 auto;
+    background: var(--pink-100);
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    touch-action: none;
+    user-select: none;
+  }
+
+  .g2048-cell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: #fff8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--dark);
+    transition: background 0.15s;
+  }
+
+  .g2048-cell.v2 { background: #fce4ec; }
+  .g2048-cell.v4 { background: #f8bbd0; }
+  .g2048-cell.v8 { background: #f48fb1; color: white; }
+  .g2048-cell.v16 { background: #ec6a9c; color: white; }
+  .g2048-cell.v32 { background: #e04d74; color: white; }
+  .g2048-cell.v64 { background: #ce93d8; color: white; }
+  .g2048-cell.v128 { background: #ab5fc0; color: white; font-size: 17px; }
+  .g2048-cell.v256 { background: #7e57c2; color: white; font-size: 17px; }
+  .g2048-cell.v512 { background: #5c6bc0; color: white; font-size: 17px; }
+  .g2048-cell.v1024 { background: #42a5f5; color: white; font-size: 14px; }
+  .g2048-cell.v2048 { background: #ffd54f; color: var(--dark); font-size: 14px; box-shadow: 0 0 14px rgba(255, 213, 79, 0.8); }
+
+  /* --- Pintura Relaxante --- */
+  .paint-palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .paint-chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    font-weight: 800;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), border-color var(--transition);
+  }
+
+  .paint-chip.active {
+    border-color: var(--dark);
+    transform: scale(1.15);
+  }
+
+  .paint-board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+    max-width: 320px;
+    margin: 0 auto;
+    background: var(--pink-100);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .paint-cell {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 3px;
+    background: #fffdfb;
+    font-size: 10px;
+    font-weight: 700;
+    color: #bbb;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s;
+  }
+
+  .paint-cell.empty {
+    background: transparent;
+    cursor: default;
+  }
+
+  .paint-cell.painted {
+    transform: scale(1.05);
+  }
+
+  .paint-cell.wrong {
+    animation: shakeWrong 0.35s;
+    background: #ffcdd2 !important;
+  }
+
+  @keyframes shakeWrong {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+
+  /* --- Capas dos jogos novos --- */
+  .game-card-cover.g2048 {
+    background: linear-gradient(135deg, #f48fb1, #7e57c2);
+  }
+
+  .game-card-cover.pintar {
+    background: linear-gradient(135deg, #ffd54f, #f06292);
+  }
+
+  .game-card-cover.caca {
+    background: linear-gradient(135deg, #4db6ac, #5c6bc0);
+  }
+
+  .game-card-cover.puzzle {
+    background: linear-gradient(135deg, #ff8a65, #ba68c8);
+  }
+
+  /* --- Caça-palavras --- */
+  .caca-grid {
+    display: grid;
+    gap: 3px;
+    max-width: 340px;
+    margin: 0 auto;
+    background: var(--pink-100);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    user-select: none;
+  }
+
+  .caca-cell {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 4px;
+    background: #fffdfb;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: clamp(11px, 3vw, 15px);
+    color: var(--dark);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .caca-cell:hover {
+    background: var(--pink-100);
+  }
+
+  .caca-cell.selecting {
+    background: var(--pink-400);
+    color: white;
+    transform: scale(1.08);
+  }
+
+  .caca-cell.found {
+    background: #a5d6a7;
+    color: #1b5e20;
+  }
+
+  .caca-words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .caca-word {
+    background: var(--white);
+    border: 1px solid var(--pink-200);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rose-gold);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+  }
+
+  .caca-word.found {
+    background: #e8f5e9;
+    border-color: #a5d6a7;
+    color: #66bb6a;
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+
+  /* --- Quebra-cabeça deslizante --- */
+  .puzzle-board {
+    display: grid;
+    gap: 4px;
+    max-width: 300px;
+    margin: 0 auto;
+    background: var(--pink-100);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    aspect-ratio: 1;
+  }
+
+  .puzzle-tile {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background-color: var(--pink-200);
+    background-repeat: no-repeat;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s, box-shadow 0.12s;
+    overflow: hidden;
+  }
+
+  .puzzle-tile:hover {
+    transform: scale(0.97);
+    box-shadow: var(--shadow-md);
+  }
+
+  .puzzle-tile.empty {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .puzzle-num {
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
   }
 
   /* --- Responsive --- */
