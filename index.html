@@ -9,6 +9,10 @@
     content="Florir — Um espaço de acolhimento para mulheres em tratamento de câncer. Cuide da sua mente, respire fundo e floresça.">
   <meta name="theme-color" content="#f4a8ba">
   <link rel="manifest" href="manifest.json">
+  <!-- Favicon: flor 🌸 em SVG (aparece na aba do navegador e nos favoritos) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -153,35 +157,72 @@
       </div>
       <div class="content-area">
         <div class="page-intro">
-          <div class="page-icon">🖼️</div>
-          <h2>🖼️ Lá Fora</h2>
-          <p>Mesmo sem janelas, o mundo lá fora continua mudando!</p>
-          <p>O sol nasce, o céu clareia, as nuvens dançam, e a noite chega com sua calma.</p>
-          <p>Essa janela é um lembrete de que o tempo segue seu curso com suavidade, e que cada novo amanhecer traz uma
-            nova chance de recomeçar.</p>
-          <p>Lembrete simples: o mundo segue vivo, bonito, esperando você.</p>
-          <p>Há sempre um novo amanhecer a caminho. 🌤️🌙</p>
+          <div class="page-icon">🌅</div>
+          <h2>A sua janela para o mundo</h2>
+          <p>Mesmo quando não há uma janela por perto, o mundo lá fora continua girando.</p>
+          <p>O sol nasce, o céu muda de cor, as nuvens passam e a noite chega com sua calma.</p>
+          <p>Deixe esta janelinha te lembrar: o tempo segue com suavidade, e cada amanhecer traz uma nova chance de
+            recomeçar. 🌻</p>
         </div>
-        <div class="sky-animation" id="skyAnimation">
-          <div class="stars" id="stars"></div>
-          <div class="cloud cloud-1">☁️</div>
-          <div class="cloud cloud-2">☁️</div>
-          <div class="cloud cloud-3">☁️</div>
-          <div class="celestial-body" id="celestialBody"></div>
-          <div class="city-skyline">Barbacena</div>
+
+        <!-- Janela animada (muda conforme o horário real) -->
+        <div class="window-frame">
+          <div class="window-sill"></div>
+          <div class="sky-animation" id="skyAnimation">
+            <div class="stars" id="stars"></div>
+            <div class="cloud cloud-1">☁️</div>
+            <div class="cloud cloud-2">☁️</div>
+            <div class="cloud cloud-3">☁️</div>
+            <div class="celestial-body" id="celestialBody"></div>
+            <div class="birds-outside" aria-hidden="true">
+              <span class="bird b1">🕊️</span>
+              <span class="bird b2">🐦</span>
+            </div>
+            <div class="city-skyline">Barbacena</div>
+          </div>
+          <div class="window-plant" aria-hidden="true">🪴</div>
         </div>
+
         <div class="weather-widget" id="weatherWidget">
           <div class="weather-loading">Carregando clima... 🌤️</div>
         </div>
+
+        <!-- Homenagem à Laura -->
+        <div class="laura-tribute">
+          <div class="laura-tribute-heart">💛</div>
+          <h3>Um presente da Laura</h3>
+          <p>Este cantinho nasceu de uma história real. A <strong>Laura</strong> passou dias internada na UTI durante o
+            tratamento do câncer, num quarto <strong>sem nenhuma janela</strong> — porque, para proteger quem está com a
+            imunidade fragilizada, nem sempre é possível ter uma.</p>
+          <p>Ficar sem ver o sol nascer, o céu mudar de cor ou a noite chegar desorienta o tempo e, às vezes, faz a
+            esperança pesar. Foi pensando nela que criamos esta janelinha.</p>
+          <p>Hoje a <strong>Laura venceu o câncer</strong> 🌷 — e este espaço é o presente dela para você: um lembrete de
+            que o mundo lá fora continua bonito, girando, esperando o seu dia de sair daqui.</p>
+          <p class="laura-signature">Com carinho, para você. 🌻</p>
+        </div>
+
+        <div class="nature-strip-title">🌍 Cartões de lá fora</div>
         <div class="nature-gallery">
-          <img src="images/nature_sunrise.png" class="nature-img" alt="Nascer do Sol"
-            onerror="this.src=''; this.style.background='#f0e68c';">
-          <img src="images/nature_forest.png" class="nature-img" alt="Natureza"
-            onerror="this.src=''; this.style.background='#8fbc8f';">
-          <img src="images/nature_sunset.png" class="nature-img" alt="Pôr do Sol"
-            onerror="this.src=''; this.style.background='#ffb6c1';">
-          <img src="images/nature_stars.png" class="nature-img" alt="Noite Estrelada"
-            onerror="this.src=''; this.style.background='#b0c4de';">
+          <figure class="nature-card">
+            <img src="images/nature_sunrise.png" class="nature-img" alt="Nascer do Sol"
+              onerror="this.style.display='none'; this.parentElement.classList.add('fallback-sunrise');">
+            <figcaption>Um novo amanhecer 🌅</figcaption>
+          </figure>
+          <figure class="nature-card">
+            <img src="images/nature_forest.png" class="nature-img" alt="Floresta"
+              onerror="this.style.display='none'; this.parentElement.classList.add('fallback-forest');">
+            <figcaption>A vida que segue 🌳</figcaption>
+          </figure>
+          <figure class="nature-card">
+            <img src="images/nature_sunset.png" class="nature-img" alt="Pôr do Sol"
+              onerror="this.style.display='none'; this.parentElement.classList.add('fallback-sunset');">
+            <figcaption>O descanso do dia 🌇</figcaption>
+          </figure>
+          <figure class="nature-card">
+            <img src="images/nature_stars.png" class="nature-img" alt="Noite Estrelada"
+              onerror="this.style.display='none'; this.parentElement.classList.add('fallback-stars');">
+            <figcaption>A paz da noite ✨</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -289,7 +330,8 @@
           <p class="breath-technique-desc" id="breathTechniqueDesc"></p>
           <div class="breathing-circle-container">
             <div class="breathing-ripple" id="breathingRipple"></div>
-            <div class="breathing-circle" id="breathingCircle">
+            <div class="breathing-circle" id="breathingCircle" onclick="toggleBreathing()" role="button" tabindex="0"
+              aria-label="Iniciar ou pausar a respiração">
               <span class="breathing-label" id="breathingLabel">Iniciar</span>
               <span class="breathing-timer-text" id="breathingTimer"></span>
             </div>
@@ -376,6 +418,13 @@
             <div class="game-card-title">🧩 Quebra-cabeça</div>
           </div>
         </div>
+
+        <!-- Quadro de recordes -->
+        <div class="records-panel" id="recordsPanel">
+          <h3 class="section-title" style="text-align:center;">🏆 Seus Recordes</h3>
+          <div class="records-grid" id="recordsGrid"></div>
+        </div>
+
         <!-- Container dos jogos -->
         <div class="game-container" id="game-campo">
           <h3 class="text-center mb-20">💣 Campo Minado</h3>
@@ -599,6 +648,18 @@
       <p class="daily-msg-quote" id="dailyMsgQuote"></p>
       <p class="daily-msg-source" id="dailyMsgSource"></p>
       <button class="btn-primary" onclick="closeDailyMessage()">Amém, guardei no coração 💗</button>
+    </div>
+  </div>
+
+  <!-- ====== RESULTADO DO JOGO ====== -->
+  <div class="overlay" id="gameResultOverlay" style="display:none;">
+    <div class="overlay-card game-result-card">
+      <div class="game-result-badge" id="gameResultBadge" style="display:none;">✨ NOVO RECORDE! ✨</div>
+      <div class="game-result-icon" id="gameResultIcon">🎉</div>
+      <h2 id="gameResultTitle">Parabéns!</h2>
+      <p class="game-result-msg" id="gameResultMsg"></p>
+      <div class="game-result-stats" id="gameResultStats"></div>
+      <button class="btn-primary" onclick="closeGameResult()">Continuar 🌸</button>
     </div>
   </div>
 

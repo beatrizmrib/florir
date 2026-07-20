@@ -98,6 +98,7 @@ function navigateTo(pageId) {
       if (currentPage === 'sementes') missionEvent('sementes_view');
     }, 5000);
   }
+  if (pageId === 'espaco') renderRecords();
 }
 
 // Missão "Exploradora": conta cantinhos diferentes visitados no dia
@@ -134,6 +135,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderBreathTechniques();
   renderShop();
   renderDecorations();
+  renderRecords();
   updateCoinsUI();
   startMidnightWatcher();
   startCornerNotifScheduler();
@@ -152,10 +154,12 @@ window.addEventListener('DOMContentLoaded', () => {
 // ONBOARDING (cadastro único, sem re-login)
 // =============================================
 function showOnboarding() {
+  window.scrollTo(0, 0);
   document.getElementById('onboardingOverlay').style.display = 'flex';
   const input = document.getElementById('onboardName');
   input.onkeydown = (e) => { if (e.key === 'Enter') onboardContinue(); };
-  setTimeout(() => input.focus(), 300);
+  // preventScroll: focar o campo NÃO pode rolar a página (senão cai no meio)
+  setTimeout(() => input.focus({ preventScroll: true }), 300);
 }
 
 function normalizeName(raw) {
@@ -184,18 +188,30 @@ function onboardContinue() {
   document.getElementById('onboardNamePreview').textContent = name;
   document.getElementById('onboardStep1').style.display = 'none';
   document.getElementById('onboardStep2').style.display = 'block';
+  window.scrollTo(0, 0);
 }
 
 function onboardBack() {
   document.getElementById('onboardStep2').style.display = 'none';
   document.getElementById('onboardStep1').style.display = 'block';
-  setTimeout(() => document.getElementById('onboardName').focus(), 100);
+  setTimeout(() => document.getElementById('onboardName').focus({ preventScroll: true }), 100);
+}
+
+function scrollTopInstant() {
+  const html = document.documentElement;
+  const prev = html.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto'; // ignora o scroll suave do CSS
+  window.scrollTo(0, 0);
+  html.style.scrollBehavior = prev;
 }
 
 function onboardConfirm() {
   const name = document.getElementById('onboardNamePreview').textContent;
   localStorage.setItem('florir_user_id', name);
   document.getElementById('onboardingOverlay').style.display = 'none';
+  // Após cadastrar, a pessoa cai no TOPO (banner Florir) para ler a introdução
+  navigateTo('home');
+  scrollTopInstant();
   logToGoogleSheets('interacao', 'cadastro_realizado', name);
   dailyGift();
   const firstName = name.split(' ')[0];
@@ -910,9 +926,27 @@ function waterGarden() {
   } else {
     wateringNow = false;
   }
-  showToast('💧 Jardim regado com carinho!');
+
+  // Balancinho de alegria na plantinha que está crescendo
+  const growing = document.querySelector('#gardenContainer .gs-growing');
+  if (growing) {
+    growing.style.animation = 'none';
+    void growing.offsetWidth; // reinicia a animação
+    growing.style.animation = 'gsGrow 0.7s cubic-bezier(.34,1.56,.64,1)';
+  }
+
   missionEvent('jardim_water');
   logToGoogleSheets('interacao', 'regou_jardim');
+
+  // Recompensa: regar uma vez por dia rende pétalas (o botão sempre "faz algo")
+  const today = new Date().toLocaleDateString('pt-BR');
+  if (localStorage.getItem('florir_last_water') !== today) {
+    localStorage.setItem('florir_last_water', today);
+    addCoins(3);
+    showLovePopup('Você regou seu jardim hoje! 💧🌸 Cada gota é um gesto de amor por você mesma. Ganhou +3 pétalas de carinho!', '💧');
+  } else {
+    showToast('💧 Seu jardim já está bem hidratado hoje. Que capricho!');
+  }
 }
 
 // =============================================
@@ -938,7 +972,15 @@ function updateSky() {
 function loadTallyForm() {
   const iframe = document.querySelector('#page-formulario iframe[data-tally-src]');
   if (iframe && !iframe.src) {
-    iframe.src = iframe.dataset.tallySrc;
+    // Preenche o nome cadastrado no app dentro do formulário (evita digitação
+    // diferente que quebraria a ligação entre a nota do GAD-7 e o uso no app).
+    // Requer, no Tally, que a pergunta do nome tenha o parâmetro de URL "nome".
+    let src = iframe.dataset.tallySrc;
+    const nome = localStorage.getItem('florir_user_id');
+    if (nome && nome !== 'Anônima') {
+      src += (src.includes('?') ? '&' : '?') + 'nome=' + encodeURIComponent(nome);
+    }
+    iframe.src = src;
   }
 }
 
@@ -1165,6 +1207,106 @@ function toggleBreathing() {
 }
 
 // =============================================
+// RECORDES E ESTATÍSTICAS DOS JOGOS
+// =============================================
+// Cada jogo: nome, emoji, unidade e se "maior é melhor" (score) ou "menor é melhor" (movimentos)
+const GAME_META = {
+  tetris: { nome: 'Tetris', emoji: '🧱', unidade: 'pts', maiorMelhor: true },
+  g2048: { nome: '2048 Zen', emoji: '🔢', unidade: 'pts', maiorMelhor: true },
+  flappy: { nome: 'Flappy Bird', emoji: '🐦', unidade: 'pts', maiorMelhor: true },
+  memoria: { nome: 'Memória', emoji: '🌸', unidade: 'nível', maiorMelhor: true },
+  puzzle: { nome: 'Quebra-cabeça', emoji: '🧩', unidade: 'mov.', maiorMelhor: false },
+  caca: { nome: 'Caça-palavras', emoji: '🔤', unidade: 'palavras', maiorMelhor: true },
+  campo: { nome: 'Campo Minado', emoji: '💣', unidade: 'vitórias', maiorMelhor: true },
+  velha: { nome: 'Jogo da Velha', emoji: '⭕', unidade: 'vitórias', maiorMelhor: true },
+  forca: { nome: 'Jogo da Palavra', emoji: '📝', unidade: 'vitórias', maiorMelhor: true },
+  pintar: { nome: 'Pintura', emoji: '🎨', unidade: 'desenhos', maiorMelhor: true }
+};
+
+function getRecords() {
+  return JSON.parse(localStorage.getItem('florir_records') || '{}');
+}
+
+// Registra um resultado. Para "vitórias/desenhos" (acumuláveis) passe acumula=true.
+// Retorna { best, isNew }.
+function recordGame(gameId, valor, acumula) {
+  const recs = getRecords();
+  const meta = GAME_META[gameId];
+  let prev = recs[gameId];
+  let novoBest;
+  let isNew = false;
+  if (acumula) {
+    novoBest = (prev || 0) + valor;
+    isNew = true; // sempre "melhora" um contador de vitórias
+    if (prev === undefined) isNew = true;
+  } else if (prev === undefined) {
+    novoBest = valor; isNew = true;
+  } else if (meta.maiorMelhor) {
+    novoBest = Math.max(prev, valor); isNew = valor > prev;
+  } else {
+    novoBest = Math.min(prev, valor); isNew = valor < prev;
+  }
+  recs[gameId] = novoBest;
+  localStorage.setItem('florir_records', JSON.stringify(recs));
+  renderRecords();
+  return { best: novoBest, isNew };
+}
+
+// Mostra o quadro de resultado com parabéns + estatísticas
+function showGameResult(gameId, resultadoValor, opts) {
+  opts = opts || {};
+  const meta = GAME_META[gameId];
+  const rec = recordGame(gameId, resultadoValor, opts.acumula);
+  document.getElementById('gameResultIcon').textContent = meta.emoji;
+  document.getElementById('gameResultTitle').textContent = opts.titulo || (opts.venceu ? 'Você venceu! 🎉' : 'Fim de jogo!');
+  document.getElementById('gameResultMsg').textContent = opts.mensagem || randomFrom(GAME_RESULT_CHEERS);
+
+  const badge = document.getElementById('gameResultBadge');
+  badge.style.display = rec.isNew && !opts.acumula ? 'block' : 'none';
+
+  const stats = document.getElementById('gameResultStats');
+  const linhaResultado = opts.rotuloResultado || 'Seu resultado';
+  let recordLabel = opts.acumula ? 'Total de ' + meta.unidade : 'Seu recorde';
+  stats.innerHTML = `
+    <div class="gr-stat"><span>${linhaResultado}</span><strong>${opts.textoResultado || (resultadoValor + ' ' + meta.unidade)}</strong></div>
+    <div class="gr-stat"><span>${recordLabel}</span><strong>${rec.best} ${opts.acumula ? '' : meta.unidade}</strong></div>
+  `;
+  document.getElementById('gameResultOverlay').style.display = 'flex';
+  logToGoogleSheets('jogo', 'resultado_' + gameId, String(resultadoValor));
+}
+
+function closeGameResult() {
+  document.getElementById('gameResultOverlay').style.display = 'none';
+}
+
+const GAME_RESULT_CHEERS = [
+  'Cada partida é um respiro no seu dia. Que bom que você brincou! 💗',
+  'Distrair a mente também é autocuidado. Muito bem! 🌸',
+  'Você merece esses momentos de leveza. 🌷',
+  'Um joguinho, um sorriso, um respiro. Continue assim! ✨',
+  'Que orgulho de você tirar esse tempo para si. 🌻'
+];
+
+function renderRecords() {
+  const grid = document.getElementById('recordsGrid');
+  if (!grid) return;
+  const recs = getRecords();
+  grid.innerHTML = '';
+  Object.keys(GAME_META).forEach(id => {
+    const meta = GAME_META[id];
+    const val = recs[id];
+    const card = document.createElement('div');
+    card.className = 'record-item' + (val === undefined ? ' empty' : '');
+    card.innerHTML = `
+      <div class="record-emoji">${meta.emoji}</div>
+      <div class="record-name">${meta.nome}</div>
+      <div class="record-value">${val === undefined ? '—' : val + ' ' + meta.unidade}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// =============================================
 // GAMES
 // =============================================
 let gameStartTime = null;
@@ -1308,6 +1450,8 @@ function revealCell(idx) {
     mineGameOver = true;
     document.getElementById('mineStatus').textContent = '🎉 Parabéns! Você venceu!';
     missionEvent('campo_win');
+    showGameResult('campo', 1, { acumula: true, venceu: true, titulo: 'Campo limpo! 💣',
+      rotuloResultado: 'Nesta partida', textoResultado: 'Vitória! 🎉' });
   }
   renderMinesweeper();
 }
@@ -1324,6 +1468,7 @@ function initFlappy() {
   let score = 0;
   let frame = 0;
   let gameOver = false;
+  let resultShown = false;
   const gravity = 0.35;
   const jump = -6;
   const pipeGap = 130;
@@ -1340,6 +1485,7 @@ function initFlappy() {
     score = 0;
     frame = 0;
     gameOver = false;
+    resultShown = false;
     spawnPipe();
   }
   function flap() {
@@ -1373,6 +1519,10 @@ function initFlappy() {
     });
     pipes = pipes.filter(p => p.x > -pipeWidth);
     if (bird.y > canvas.height || bird.y < 0) gameOver = true;
+    if (gameOver && !resultShown) {
+      resultShown = true;
+      showGameResult('flappy', score, { rotuloResultado: 'Canos passados' });
+    }
   }
 
   function draw() {
@@ -1501,6 +1651,8 @@ function endVelhaIfOver() {
     document.getElementById('velhaStatus').textContent = 'Você venceu a Florzinha! 🎉🌸';
     velhaGameOver = true;
     missionEvent('velha_win');
+    showGameResult('velha', 1, { acumula: true, venceu: true, titulo: 'Você venceu! ⭕',
+      rotuloResultado: 'Nesta partida', textoResultado: 'Vitória! 🌸' });
     return true;
   }
   if (winner === 'O') {
@@ -1555,6 +1707,8 @@ function renderForca() {
     if (!forcaWinReported) {
       forcaWinReported = true;
       missionEvent('forca_win');
+      showGameResult('forca', 1, { acumula: true, venceu: true, titulo: 'Palavra descoberta! 📝',
+        rotuloResultado: 'A palavra era', textoResultado: forcaWord });
     }
     return;
   }
@@ -1688,6 +1842,8 @@ function tetrisResetPlayer() {
     tetrisScore = 0;
     tetrisDropInterval = 1000;
     document.getElementById('tetrisScore').textContent = 'FIM DE JOGO! Você fez ' + finalScore + ' pontos 🌸';
+    if (tetrisRAF) { cancelAnimationFrame(tetrisRAF); tetrisRAF = null; }
+    showGameResult('tetris', finalScore, { rotuloResultado: 'Pontos desta partida' });
   }
 }
 
@@ -1863,7 +2019,11 @@ function flipMemoriaCard(card) {
             setTimeout(initMemoria, 1800);
           } else {
             document.getElementById('memoriaStatus').textContent = `🏆 Você completou os ${MEMORIA_MAX_LEVEL} níveis! Que memória incrível!`;
-            showToast('🏆 Jogo da Memória completo! Você é demais!');
+            showGameResult('memoria', MEMORIA_MAX_LEVEL, {
+              venceu: true, titulo: 'Você completou tudo! 🏆',
+              rotuloResultado: 'Nível alcançado',
+              textoResultado: 'Nível ' + MEMORIA_MAX_LEVEL + ' (máximo!)'
+            });
           }
         }
       }, 500);
@@ -1963,6 +2123,9 @@ function move2048(dir) {
     document.getElementById('g2048Status').textContent = over
       ? `Fim de jogo! Você fez ${g2048ScoreVal} pontos 🌸`
       : `Junte as peças iguais! Pontos: ${g2048ScoreVal}`;
+    if (over) {
+      showGameResult('g2048', g2048ScoreVal, { rotuloResultado: 'Pontos desta partida' });
+    }
   }
 }
 
@@ -2099,21 +2262,43 @@ function initPintar() {
     paletteEl.appendChild(chip);
   });
 
-  tpl.grid.forEach((row, r) => {
-    row.split('').forEach((ch, c) => {
+  tpl.grid.forEach((row) => {
+    row.split('').forEach((ch) => {
       const target = parseInt(ch);
       const cell = document.createElement('button');
       cell.className = 'paint-cell' + (target === 0 ? ' empty' : '');
+      cell.dataset.target = target;
       if (target > 0) {
         cell.textContent = target;
-        cell.onclick = () => paintCellClick(cell, target);
       } else {
         cell.disabled = true;
       }
       paintCells.push({ el: cell, target, painted: target === 0 });
-      document.getElementById('paintBoard').appendChild(cell);
+      board.appendChild(cell);
     });
   });
+
+  // Pintar arrastando o dedo/mouse: um único gesto pinta vários quadradinhos
+  board.onpointerdown = (e) => {
+    paintDragging = true;
+    if (e.target.setPointerCapture) { try { e.target.setPointerCapture(e.pointerId); } catch (_) { } }
+    paintAtPoint(e.clientX, e.clientY);
+  };
+  board.onpointermove = (e) => {
+    if (paintDragging) paintAtPoint(e.clientX, e.clientY);
+  };
+}
+
+let paintDragging = false;
+document.addEventListener('pointerup', () => { paintDragging = false; });
+document.addEventListener('pointercancel', () => { paintDragging = false; });
+
+// Pinta a célula que está embaixo do dedo/cursor (permite arrastar por vários iguais)
+function paintAtPoint(x, y) {
+  const el = document.elementFromPoint(x, y);
+  if (el && el.classList.contains('paint-cell') && !el.disabled) {
+    paintCellClick(el, parseInt(el.dataset.target));
+  }
 }
 
 function paintCellClick(cell, target) {
@@ -2128,9 +2313,10 @@ function paintCellClick(cell, target) {
     if (paintCells.every(p => p.painted)) {
       document.getElementById('pintarStatus').textContent = `🎉 ${tpl.name} completo! Uma verdadeira obra de arte!`;
       missionEvent('pintar_done');
-      showToast('🎨 Pintura concluída! Ficou linda!');
+      showGameResult('pintar', 1, { acumula: true, venceu: true, titulo: 'Obra de arte pronta! 🎨',
+        rotuloResultado: 'Você pintou', textoResultado: tpl.name });
     }
-  } else {
+  } else if (!cell.classList.contains('painted')) {
     cell.classList.add('wrong');
     setTimeout(() => cell.classList.remove('wrong'), 400);
   }
@@ -2243,7 +2429,10 @@ function cacaClick(r, c) {
     missionEvent('caca_found');
     if (cacaFoundWords.length === cacaWords.length) {
       document.getElementById('cacaStatus').textContent = '🏆 Você encontrou todas! Que caçadora incrível!';
-      showToast('🔤 Caça-palavras completo! Parabéns!');
+      showGameResult('caca', cacaWords.length, {
+        venceu: true, titulo: 'Todas encontradas! 🔤',
+        rotuloResultado: 'Palavras achadas', textoResultado: cacaWords.length + ' palavras'
+      });
     } else {
       document.getElementById('cacaStatus').textContent = `Muito bem! Faltam ${cacaWords.length - cacaFoundWords.length} palavra(s). 🌸`;
     }
@@ -2331,7 +2520,10 @@ function movePuzzle(pos) {
   if (puzzleTiles.every((id, i) => id === i)) {
     document.getElementById('puzzleStatus').textContent = `🎉 Você montou em ${puzzleMoves} movimentos! Que capricho!`;
     missionEvent('puzzle_solved');
-    showToast('🧩 Quebra-cabeça completo! Ficou lindo!');
+    showGameResult('puzzle', puzzleMoves, {
+      venceu: true, titulo: 'Imagem completa! 🧩',
+      rotuloResultado: 'Movimentos', textoResultado: puzzleMoves + ' movimentos'
+    });
   }
 }
 
@@ -2350,11 +2542,11 @@ const SHOP_ITEMS = [
   { id: 'tartaruga', emoji: '🐢', name: 'Tartaruga Serena', price: 28, style: 'bottom:20px; left:52%;', anim: 'crawl-slow', size: 34 },
   // --- Amiguinhos maiores ---
   { id: 'coelho', emoji: '🐰', name: 'Coelhinho Fofo', price: 35, style: 'bottom:22px; right:16%;', anim: 'hop', size: 44 },
-  { id: 'ourico', emoji: '🦔', name: 'Ouriço Amigo', price: 38, style: 'bottom:21px; left:18%;', anim: 'static', size: 38 },
+  { id: 'ourico', emoji: '🦔', name: 'Ouriço Amigo', price: 38, style: 'bottom:21px; left:18%;', anim: 'idle', size: 38 },
   { id: 'esquilo', emoji: '🐿️', name: 'Esquilo Curioso', price: 42, style: 'bottom:24px; right:30%;', anim: 'bob', size: 38 },
   { id: 'patinho', emoji: '🦆', name: 'Patinho no Jardim', price: 45, style: 'bottom:22px; left:64%;', anim: 'crawl', size: 40 },
-  { id: 'gatinho', emoji: '🐈', name: 'Gatinho Aconchego', price: 55, style: 'bottom:22px; left:6%;', anim: 'static', size: 48 },
-  { id: 'cervo', emoji: '🦌', name: 'Cervo Gentil', price: 70, style: 'bottom:24px; right:4%;', anim: 'static', size: 56 },
+  { id: 'gatinho', emoji: '🐈', name: 'Gatinho Aconchego', price: 55, style: 'bottom:22px; left:6%;', anim: 'idle', size: 48 },
+  { id: 'cervo', emoji: '🦌', name: 'Cervo Gentil', price: 70, style: 'bottom:24px; right:4%;', anim: 'idle', size: 56 },
   // --- Voadores (céu) ---
   { id: 'abelha', emoji: '🐝', name: 'Abelhinha Amiga', price: 30, style: 'top:40%; left:24%;', anim: 'fly', size: 30 },
   { id: 'passarinho', emoji: '🐦', name: 'Passarinho Cantor', price: 40, style: 'top:24%; left:14%;', anim: 'bob', size: 34 },
@@ -2424,6 +2616,24 @@ function renderShop() {
   renderDecorations();
 }
 
+// Cada decoração tem DOIS movimentos que se combinam:
+//  - outer (deslocamento pelo jardim: anda de um lado para o outro, voa, ou fica parado)
+//  - inner (vida própria no lugar: balança, pula, respira, bate asas)
+// Isso faz o bichinho parecer vivo, e não um emoji parado.
+const DECOR_ANIM = {
+  crawl: { outer: 'move-patrol', inner: 'life-bob' },
+  'crawl-slow': { outer: 'move-patrol-slow', inner: 'life-bob' },
+  hop: { outer: 'move-patrol', inner: 'life-hop' },
+  fly: { outer: 'move-roam', inner: 'life-flap' },
+  bob: { outer: 'move-still', inner: 'life-bob' },
+  sway: { outer: 'move-still', inner: 'life-sway' },
+  float: { outer: 'move-still', inner: 'life-float' },
+  'float-glow': { outer: 'move-still deco-glow', inner: 'life-float' },
+  glow: { outer: 'move-still deco-glow-strong', inner: 'life-breathe' },
+  idle: { outer: 'move-still', inner: 'life-breathe' },
+  static: { outer: 'move-still', inner: '' }
+};
+
 function renderDecorations() {
   const layer = document.getElementById('gsDecor');
   if (!layer) return;
@@ -2431,12 +2641,22 @@ function renderDecorations() {
   getOwnedItems().forEach(id => {
     const item = SHOP_ITEMS.find(s => s.id === id);
     if (!item) return;
-    const el = document.createElement('span');
+    const map = DECOR_ANIM[item.anim] || DECOR_ANIM.static;
     const onGround = (item.style || '').includes('bottom');
-    el.className = 'gs-decor-item anim-' + (item.anim || 'static') + (onGround ? ' on-ground' : ' in-sky');
-    el.textContent = item.emoji;
-    el.style.cssText = (item.style || '') + `font-size:${item.size || 30}px;`;
-    layer.appendChild(el);
+
+    const outer = document.createElement('span');
+    outer.className = 'gs-decor-item ' + map.outer + (onGround ? ' on-ground' : ' in-sky');
+    outer.style.cssText = (item.style || '') + `font-size:${item.size || 30}px;`;
+    // pequena defasagem para os bichinhos não se moverem todos juntos
+    outer.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
+
+    const inner = document.createElement('span');
+    inner.className = 'gs-decor-emoji ' + map.inner;
+    inner.textContent = item.emoji;
+    inner.style.animationDelay = (-Math.random() * 3).toFixed(1) + 's';
+
+    outer.appendChild(inner);
+    layer.appendChild(outer);
   });
 }
 

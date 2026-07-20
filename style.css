@@ -506,19 +506,104 @@ body {
 
 
 
-  /* --- Sky Animation (Lá Fora) --- */
+  /* --- Janela / Sky Animation (Lá Fora) --- */
+  .window-frame {
+    position: relative;
+    margin: 8px auto 20px;
+    max-width: 460px;
+    background: linear-gradient(160deg, #d7bfa6, #b8926a);
+    border-radius: 18px 18px 10px 10px;
+    padding: 14px 14px 0;
+    box-shadow: var(--shadow-md), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  }
+
+  /* Cruz da janela (divisórias) */
+  .window-frame::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    bottom: 22px;
+    left: 50%;
+    width: 10px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #a8825e, #c9a680, #a8825e);
+    border-radius: 4px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .window-frame::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 50%;
+    height: 10px;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg, #a8825e, #c9a680, #a8825e);
+    border-radius: 4px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .window-sill {
+    position: absolute;
+    bottom: -6px;
+    left: -8px;
+    right: -8px;
+    height: 22px;
+    background: linear-gradient(180deg, #c9a680, #9c7850);
+    border-radius: 6px;
+    box-shadow: var(--shadow-sm);
+    z-index: 5;
+  }
+
+  .window-plant {
+    position: absolute;
+    bottom: 2px;
+    right: 16px;
+    font-size: 34px;
+    z-index: 6;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+  }
+
   .sky-animation {
-    height: 220px;
-    border-radius: var(--radius);
+    height: 230px;
+    border-radius: 10px;
     position: relative;
     overflow: hidden;
-    margin-bottom: 20px;
     transition: background 3s ease-in-out;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    box-shadow: var(--shadow-sm);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.25);
   }
+
+  .birds-outside .bird {
+    position: absolute;
+    z-index: 2;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  .birds-outside .b1 {
+    top: 26%;
+    animation: birdCross 26s linear infinite;
+  }
+
+  .birds-outside .b2 {
+    top: 40%;
+    font-size: 13px;
+    animation: birdCross 34s linear infinite;
+    animation-delay: -12s;
+  }
+
+  @keyframes birdCross {
+    from { left: -10%; transform: scaleX(1); }
+    to { left: 110%; transform: scaleX(1); }
+  }
+
+  .sky-animation.night .birds-outside .bird { opacity: 0.25; }
 
   .sky-animation.day {
     background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
@@ -694,21 +779,125 @@ body {
     padding: 20px;
   }
 
-  /* --- Nature Images (Lá Fora) --- */
+  /* --- Homenagem à Laura --- */
+  .laura-tribute {
+    position: relative;
+    background: linear-gradient(160deg, #fffdf8, #fff5e6);
+    border: 1px solid #f3e2c7;
+    border-radius: var(--radius);
+    padding: 26px 22px 22px;
+    margin-top: 26px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .laura-tribute::before {
+    content: '🌻';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.06;
+    right: -20px;
+    bottom: -30px;
+    transform: rotate(-12deg);
+  }
+
+  .laura-tribute-heart {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 6px;
+    animation: flowerBounce 2.5s ease-in-out infinite alternate;
+  }
+
+  .laura-tribute h3 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    text-align: center;
+    color: #c1852b;
+    margin-bottom: 14px;
+  }
+
+  .laura-tribute p {
+    color: var(--warm-gray);
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .laura-tribute strong {
+    color: var(--dark);
+  }
+
+  .laura-signature {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #c1852b !important;
+    margin-top: 4px;
+  }
+
+  /* --- Cartões da natureza (Lá Fora) --- */
+  .nature-strip-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--dark);
+    text-align: center;
+    margin: 28px 0 14px;
+  }
+
   .nature-gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .nature-card {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin: 0;
+    aspect-ratio: 4/3;
+    background: var(--pink-100);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .nature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
   }
 
   .nature-img {
     width: 100%;
-    border-radius: var(--radius-sm);
+    height: 100%;
     aspect-ratio: 4/3;
     object-fit: cover;
-    box-shadow: var(--shadow-sm);
+    display: block;
   }
+
+  .nature-card figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px 10px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+  }
+
+  /* Fundos de reserva caso alguma imagem não carregue */
+  .nature-card.fallback-sunrise { background: linear-gradient(160deg, #ffe29a, #ffa17f); }
+  .nature-card.fallback-forest { background: linear-gradient(160deg, #a8e063, #56ab2f); }
+  .nature-card.fallback-sunset { background: linear-gradient(160deg, #ff9a9e, #fad0c4); }
+  .nature-card.fallback-stars { background: linear-gradient(160deg, #2c3e50, #4ca1af); }
 
   /* --- Breathing Timer --- */
   .breathing-section {
@@ -734,6 +923,9 @@ body {
     flex-direction: column;
     box-shadow: var(--shadow-lg);
     transition: transform 4s ease-in-out;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .breathing-circle.inhale {
@@ -918,6 +1110,8 @@ body {
 
   /* --- Streak Banner (Home) --- */
   .streak-banner {
+    position: relative;
+    z-index: 5;
     background: linear-gradient(135deg, #fce4ec, #f8bbd0);
     margin: -10px 20px 20px 20px;
     padding: 16px 20px;
@@ -925,7 +1119,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-md);
     cursor: pointer;
     transition: transform var(--transition);
   }
@@ -1613,10 +1807,28 @@ body {
   .game-container {
     display: none;
     margin-top: 20px;
+    /* Evita zoom por toque-duplo e seleção de texto acidental durante os jogos */
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .game-container.active {
     display: block;
+  }
+
+  .game-container canvas,
+  .game-container .btn-game,
+  .minesweeper-board,
+  .tic-tac-toe-board,
+  .memory-board,
+  .g2048-board,
+  .paint-board,
+  .caca-grid,
+  .puzzle-board,
+  .forca-keyboard {
+    touch-action: manipulation;
   }
 
   .minesweeper-board {
@@ -2212,17 +2424,22 @@ body {
     pointer-events: none;
   }
 
+  /* Camada externa: onde o bichinho se desloca pelo jardim */
   .gs-decor-item {
     position: absolute;
+    display: inline-block;
     line-height: 1;
-    display: inline-flex;
-    align-items: flex-end;
-    justify-content: center;
     filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.28));
-    animation-fill-mode: both;
   }
 
-  /* Sombrinha de contato: faz o item parecer "assentado" no chão */
+  /* Camada interna: o emoji, com vida própria no lugar */
+  .gs-decor-emoji {
+    display: inline-block;
+    line-height: 1;
+  }
+
+  /* Sombrinha de contato: faz o item parecer "assentado" no chão.
+     Fica na camada externa (acompanha o passo), sem subir com o pulinho. */
   .gs-decor-item.on-ground::after {
     content: '';
     position: absolute;
@@ -2236,81 +2453,55 @@ body {
     z-index: -1;
   }
 
-  /* Aparecimento suave ao entrar no jardim */
-  .gs-decor-item {
-    animation-name: decoAppear;
-    animation-duration: 0.6s;
-    animation-timing-function: cubic-bezier(.34, 1.56, .64, 1);
+  /* ===== Deslocamento (camada externa) ===== */
+  .move-still { }
+
+  .move-patrol { animation: decoPatrol 16s ease-in-out infinite; }
+  .move-patrol-slow { animation: decoPatrol 30s ease-in-out infinite; }
+
+  @keyframes decoPatrol {
+    0% { transform: translateX(0) scaleX(1); }
+    46% { transform: translateX(54px) scaleX(1); }
+    50% { transform: translateX(54px) scaleX(-1); }
+    96% { transform: translateX(0) scaleX(-1); }
+    100% { transform: translateX(0) scaleX(1); }
   }
 
-  @keyframes decoAppear {
-    from { opacity: 0; transform: translateY(8px) scale(0.6); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  .move-roam { animation: decoRoam 13s ease-in-out infinite; }
+
+  @keyframes decoRoam {
+    0%, 100% { transform: translate(0, 0) scaleX(1); }
+    25% { transform: translate(46px, -18px) scaleX(1); }
+    50% { transform: translate(92px, 6px) scaleX(-1); }
+    75% { transform: translate(36px, 20px) scaleX(-1); }
   }
 
-  /* Animações genéricas (aplicadas por item pela loja) */
-  .anim-static { }
-
-  .anim-crawl { animation: decoCrawl 12s ease-in-out infinite alternate; }
-  .anim-crawl-slow { animation: decoCrawl 26s ease-in-out infinite alternate; }
-
-  @keyframes decoCrawl {
-    from { transform: translateX(0); }
-    to { transform: translateX(45px); }
+  .deco-glow {
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25)) drop-shadow(0 0 9px rgba(255, 241, 118, 0.85));
   }
 
-  .anim-hop { animation: decoHop 2.4s ease-in-out infinite; }
-
-  @keyframes decoHop {
-    0%, 100% { transform: translateY(0); }
-    45% { transform: translateY(-12px); }
-    55% { transform: translateY(-12px); }
+  .deco-glow-strong {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 20px rgba(255, 213, 79, 0.5));
   }
 
-  .anim-bob { animation: decoBob 3s ease-in-out infinite alternate; }
+  /* ===== Vida própria (camada interna) ===== */
+  .life-bob { animation: lifeBob 1s ease-in-out infinite; }
+  @keyframes lifeBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
-  @keyframes decoBob {
-    from { transform: translateY(0); }
-    to { transform: translateY(-8px); }
-  }
+  .life-hop { animation: lifeHop 1.5s ease-in-out infinite; }
+  @keyframes lifeHop { 0%, 55%, 100% { transform: translateY(0); } 28% { transform: translateY(-15px); } }
 
-  .anim-sway { animation: decoSway 4s ease-in-out infinite alternate; transform-origin: bottom center; }
+  .life-flap { animation: lifeFlap 0.28s ease-in-out infinite alternate; transform-origin: center; }
+  @keyframes lifeFlap { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 
-  @keyframes decoSway {
-    from { transform: rotate(-6deg); }
-    to { transform: rotate(6deg); }
-  }
+  .life-sway { animation: lifeSway 3s ease-in-out infinite alternate; transform-origin: bottom center; }
+  @keyframes lifeSway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 
-  .anim-fly { animation: decoFly 10s ease-in-out infinite; }
+  .life-float { animation: lifeFloat 5s ease-in-out infinite alternate; }
+  @keyframes lifeFloat { from { transform: translateY(0); } to { transform: translateY(-12px); } }
 
-  @keyframes decoFly {
-    0%, 100% { transform: translate(0, 0) rotate(-8deg); }
-    25% { transform: translate(40px, -16px) rotate(8deg); }
-    50% { transform: translate(85px, 4px) rotate(-6deg); }
-    75% { transform: translate(35px, 18px) rotate(10deg); }
-  }
-
-  .anim-float { animation: decoFloat 6s ease-in-out infinite alternate; }
-
-  @keyframes decoFloat {
-    from { transform: translateY(0) rotate(-4deg); }
-    to { transform: translateY(-14px) rotate(4deg); }
-  }
-
-  .anim-float-glow {
-    animation: decoFloat 6s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 9px rgba(255, 241, 118, 0.85));
-  }
-
-  .anim-glow {
-    animation: decoGlow 4s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
-  }
-
-  @keyframes decoGlow {
-    from { opacity: 0.8; transform: scale(1); }
-    to { opacity: 1; transform: scale(1.06); }
-  }
+  .life-breathe { animation: lifeBreathe 3.5s ease-in-out infinite alternate; transform-origin: bottom center; }
+  @keyframes lifeBreathe { from { transform: scale(1); } to { transform: scale(1.06); } }
 
   /* --- Botão Mensagem do Dia (home) --- */
   .daily-msg-btn {
@@ -2729,6 +2920,11 @@ body {
     background: var(--pink-100);
     padding: 6px;
     border-radius: var(--radius-sm);
+    touch-action: none; /* permite arrastar o dedo para pintar sem rolar a tela */
+  }
+
+  .paint-cell {
+    touch-action: none;
   }
 
   .paint-cell {
@@ -2779,6 +2975,126 @@ body {
 
   .game-card-cover.puzzle {
     background: linear-gradient(135deg, #ff8a65, #ba68c8);
+  }
+
+  /* --- Quadro de recordes --- */
+  .records-panel {
+    margin: 26px 0 10px;
+    background: linear-gradient(160deg, #fffdfb, var(--pink-50));
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .records-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  @media (min-width: 480px) {
+    .records-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .record-item {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 3px solid var(--pink-300);
+  }
+
+  .record-item.empty {
+    opacity: 0.55;
+    border-bottom-color: #e0e0e0;
+  }
+
+  .record-emoji { font-size: 26px; }
+
+  .record-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--warm-gray);
+    margin: 4px 0 2px;
+  }
+
+  .record-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--pink-500);
+  }
+
+  /* --- Quadro de resultado do jogo --- */
+  .game-result-card {
+    text-align: center;
+  }
+
+  .game-result-badge {
+    background: linear-gradient(135deg, #ffd54f, #ffb300);
+    color: #6d4c00;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+    animation: badgePulse 1s ease-in-out infinite alternate;
+    box-shadow: 0 4px 14px rgba(255, 179, 0, 0.4);
+  }
+
+  @keyframes badgePulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  .game-result-icon {
+    font-size: 54px;
+    margin-bottom: 6px;
+    animation: flowerBounce 2s ease-in-out infinite alternate;
+  }
+
+  .game-result-card h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 22px;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .game-result-msg {
+    color: var(--warm-gray);
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 16px !important;
+  }
+
+  .game-result-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .gr-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--pink-50);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+  }
+
+  .gr-stat span {
+    font-size: 13px;
+    color: var(--warm-gray);
+    font-weight: 600;
+  }
+
+  .gr-stat strong {
+    font-family: 'Raleway', sans-serif;
+    font-size: 16px;
+    color: var(--pink-500);
   }
 
   /* --- Caça-palavras --- */
